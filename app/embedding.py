@@ -10,6 +10,7 @@ from PyPDF2 import PdfReader
 from docx import Document
 import requests
 from pathlib import Path
+import pandas as pd
 
 # 加载环境变量
 load_dotenv()
@@ -103,8 +104,15 @@ class QAApplication:
         self.vector_db = VectorDB()
         
         # 加载带元数据的文档
-        documents = self.file_processor.load_documents(knowledge_dir)
-        chunks = self._chunk_text_with_meta(documents)
+        # documents = self.file_processor.load_documents(knowledge_dir)
+        # chunks = self._chunk_text_with_meta(documents)
+        df = pd.read_csv("fe-chunk/chunks.csv")
+        chunks = []
+        for index, row in df.iterrows():
+            chunks.append({
+                "text": row["chunk_content"],
+                "source": row["document_id"]
+            })
         self.vector_db.build_index(chunks)
 
     def _chunk_text_with_meta(self, documents: List[Dict], chunk_size=500) -> List[Dict]:
