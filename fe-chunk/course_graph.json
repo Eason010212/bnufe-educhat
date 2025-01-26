@@ -1,0 +1,1854 @@
+{
+  "nodes": [
+    {
+      "id": "---",
+      "type": "category",
+      "name_en": "---",
+      "credits": "---",
+      "hours": "---",
+      "semester": "---",
+      "level": "---",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "---"
+    },
+    {
+      "id": "教育学原理专题",
+      "type": "course",
+      "name_en": "Principles of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育的心理学基础",
+      "type": "course",
+      "name_en": "Psychological Foundation of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育的技术学基础",
+      "type": "course",
+      "name_en": "Technological Foundation of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育的经济学基础",
+      "type": "course",
+      "name_en": "The Economic Basis of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育的管理学基础",
+      "type": "course",
+      "name_en": "The Management Basis of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育的历史发展",
+      "type": "course",
+      "name_en": "History of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "当代教育发展分析",
+      "type": "course",
+      "name_en": "Analysis on the Contemporary Education Development",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "质性研究方法*",
+      "type": "course",
+      "name_en": "Qualitative Research",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕/博",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "量化研究方法*",
+      "type": "course",
+      "name_en": "Quantitative Research in Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕/博",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "论文研究设计高级研讨课",
+      "type": "course",
+      "name_en": "Advanced Seminar on Research Design of Thesis",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "博士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "学术发表研讨课",
+      "type": "course",
+      "name_en": "Academic Writing and Publication Seminar",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "博士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育学科前沿发展",
+      "type": "course",
+      "name_en": "Frontiers of Educational Discipline Development",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "博士",
+      "discipline": "表格4 - 1. 教育学研究生学位基础课",
+      "category": "学位基础课"
+    },
+    {
+      "id": "教育哲学专题研究",
+      "type": "course",
+      "name_en": "Research on Special Topics of Educational Philosophy",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育社会学原理",
+      "type": "course",
+      "name_en": "Principles of Sociology of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育社会学原著选读",
+      "type": "course",
+      "name_en": "Classics in Sociology of Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "德育原理专题研究",
+      "type": "course",
+      "name_en": "Topic Studies on Principles of Moral and Citizenship Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "公民教育研究",
+      "type": "course",
+      "name_en": "Citizenship Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育法学专题",
+      "type": "course",
+      "name_en": "Current Issues on Educational Law",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育政策分析",
+      "type": "course",
+      "name_en": "Educational Policy Analysis",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "家庭教育专题研究",
+      "type": "course",
+      "name_en": "Research on Family Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学术论文写作与规范",
+      "type": "course",
+      "name_en": "Academic Writing",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋（研二）",
+      "level": "硕士",
+      "discipline": "表格5 - （1）教育学原理",
+      "category": "学位专业课"
+    },
+    {
+      "id": "课程论专题研究",
+      "type": "course",
+      "name_en": "Special Issues on Curriculum Theory",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教学论专题研究",
+      "type": "course",
+      "name_en": "Studies in Pedagogy",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教材研究热点问题与进展",
+      "type": "course",
+      "name_en": "Study of Textbooks: Hot Issues and New Progress",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育心理研究热点问题与新进展",
+      "type": "course",
+      "name_en": "The Study of Educational Psychology: Hot Issues and New Progress",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学科教学专题研究",
+      "type": "course",
+      "name_en": "Studies in Teaching of a Subject",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春/秋",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "课程与教学管理",
+      "type": "course",
+      "name_en": "Management of Curriculum and Instruction",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "课堂教学改进",
+      "type": "course",
+      "name_en": "Teaching Improvement",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "校本课程开发",
+      "type": "course",
+      "name_en": "School-based Curriculum Development",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学生研究与指导",
+      "type": "course",
+      "name_en": "Student Study and Learning Guidance",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格6 - （2）-1课程与教学论",
+      "category": "学位专业课"
+    },
+    {
+      "id": "区域教育研究",
+      "type": "course",
+      "name_en": "Area Studies on Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "基础教育比较研究",
+      "type": "course",
+      "name_en": "Comparative Studies on Basic Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "课程与教学比较研究",
+      "type": "course",
+      "name_en": "Comparative Studies on Curriculum and Instruction",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "比较教育的理论与方法",
+      "type": "course",
+      "name_en": "Theories and Methods in Comparative Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育宏观决策比较研究",
+      "type": "course",
+      "name_en": "Comparative Studies on Policy-making",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "教育管理比较研究",
+      "type": "course",
+      "name_en": "Comparative Studies on Educational Administration",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高等教育比较研究",
+      "type": "course",
+      "name_en": "Comparative Studies on Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "比较教育学术写作",
+      "type": "course",
+      "name_en": "Academic Writing in Comparative Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "国际与发展教育研究",
+      "type": "course",
+      "name_en": "International & Development Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "比较教育学科经典研读",
+      "type": "course",
+      "name_en": "Classics of Comparative Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "国际理解教育的理论与实践研究",
+      "type": "course",
+      "name_en": "Theories and Practices of Education for International Understanding",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "西方高等教育组织理论",
+      "type": "course",
+      "name_en": "Organizational Theories of Western Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格9 - （4）比较教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "儿童发展理论与研究",
+      "type": "course",
+      "name_en": "Theories of Child Development：Concepts And Applications",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学前教育原理",
+      "type": "course",
+      "name_en": "Philosophy of Early Childhood Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "幼儿园课程与教学研究",
+      "type": "course",
+      "name_en": "Kindergarten Curriculum and Pedagogy Research",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学前儿童家庭教育研究",
+      "type": "course",
+      "name_en": "Early Childhood Family Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "托幼机构教师专业发展研究",
+      "type": "course",
+      "name_en": "Early Childhood Teacher Professional Development",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学前教育研究前沿",
+      "type": "course",
+      "name_en": "Frontiers of Early Childhood Education Research",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "学前教育研究方法",
+      "type": "course",
+      "name_en": "Research Methods in Early Childhood Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": NaN
+    },
+    {
+      "id": "学前教育学术论文写作与规范",
+      "type": "course",
+      "name_en": "Academic Writing in Early Childhood Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格10 - （5）学前教育学",
+      "category": NaN
+    },
+    {
+      "id": "高等教育原理",
+      "type": "course",
+      "name_en": "Higher Educational Philosophy and Theory",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高等教育管理研究",
+      "type": "course",
+      "name_en": "Higher Education Administration",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "中国高等教育专题研究",
+      "type": "course",
+      "name_en": "Monographic Study on Chinese Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高等教育社会学专题研究",
+      "type": "course",
+      "name_en": "Sociology of Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高校教师发展与管理",
+      "type": "course",
+      "name_en": "Development and Management of Faculty",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高校学生事务管理研究",
+      "type": "course",
+      "name_en": "Student Affairs Administration in Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高校组织与制度专题研究",
+      "type": "course",
+      "name_en": "Organization and System of Colleges and Universities",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高校教学理论与评价专题研究",
+      "type": "course",
+      "name_en": "Theories and Assessment of Teaching and Learning in Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "国际视野下的高等教育理论与探索专题研究",
+      "type": "course",
+      "name_en": "A Thematic Study on Theory and Inquiry in Higher Education from International Perspective",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高等教育法律与财政改革专题",
+      "type": "course",
+      "name_en": "Legal and Financial Reforms in Higher Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "高教政策与管理学术研究前沿",
+      "type": "course",
+      "name_en": "The Study Frontiers of Higher Education Policy and Administration",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格11 - （6）高等教育学专业",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人学习与心理",
+      "type": "course",
+      "name_en": "Adult Learning and Psychology",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人教育发展史",
+      "type": "course",
+      "name_en": "History of Adult Education in China",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "企业培训与工作场所学习",
+      "type": "course",
+      "name_en": "Work-based Learning and Enterprise Training",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人数字化与在线学习",
+      "type": "course",
+      "name_en": "Digital and Online Learning for Adults",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人教育学专题研究",
+      "type": "course",
+      "name_en": "Special Research on Adult Pedagogy",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "终身学习理论与学习社会建设研究",
+      "type": "course",
+      "name_en": "Research on Lifelong Learning Theory and the Construction of Learning Society",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人创造力发展",
+      "type": "course",
+      "name_en": "Adult Creativity Development",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "成人教育学术论文写作与规范",
+      "type": "course",
+      "name_en": "Writing Instruction of Adult Education Thesis",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格12 - Table_12",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育原理",
+      "type": "course",
+      "name_en": "Principles of Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育课程与教学论",
+      "type": "course",
+      "name_en": "Vocational Didactics and Curriculum Research",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育经济学",
+      "type": "course",
+      "name_en": "Economics of Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育教学设计",
+      "type": "course",
+      "name_en": "Instructional Design of Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育改革与发展专题研究",
+      "type": "course",
+      "name_en": "Research on the Reform and Development of Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "比较职业教育",
+      "type": "course",
+      "name_en": "Comparative Technical and Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育信息化与数字化学习",
+      "type": "course",
+      "name_en": "Informatization and Digital Learning of Vocational Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业与学习",
+      "type": "course",
+      "name_en": "Vocation and Learning",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业资格研究与能力诊断",
+      "type": "course",
+      "name_en": "Qualification Research and Competence Diagnostics",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "职业教育学术论文写作与规范",
+      "type": "course",
+      "name_en": "Academic Writing in Vocational Education",
+      "credits": NaN,
+      "hours": NaN,
+      "semester": NaN,
+      "level": "硕士",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "春",
+      "type": "course",
+      "name_en": NaN,
+      "credits": NaN,
+      "hours": NaN,
+      "semester": NaN,
+      "level": "32",
+      "discipline": "表格13 - （8）职业技术教育学",
+      "category": "2"
+    },
+    {
+      "id": "特殊教育学原理",
+      "type": "course",
+      "name_en": "Theory of Special Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "秋",
+      "level": "硕士",
+      "discipline": "表格14 - （9）特殊教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "特殊教育研究方法",
+      "type": "course",
+      "name_en": "Research Methods in Special Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格14 - （9）特殊教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "特殊教育课程与教学研究",
+      "type": "course",
+      "name_en": "Research on Curriculum & Teaching in Special Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格14 - （9）特殊教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "特殊教育研究前沿专题",
+      "type": "course",
+      "name_en": "Frontier of Special Education",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格14 - （9）特殊教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "特殊教育论文写作",
+      "type": "course",
+      "name_en": "Special Education Research Paper Writing",
+      "credits": "2",
+      "hours": "32",
+      "semester": "春",
+      "level": "硕士",
+      "discipline": "表格14 - （9）特殊教育学",
+      "category": "学位专业课"
+    },
+    {
+      "id": "表格4 - 1. 教育学研究生学位基础课",
+      "type": "discipline"
+    },
+    {
+      "id": "表格5 - （1）教育学原理",
+      "type": "discipline"
+    },
+    {
+      "id": "表格6 - （2）-1课程与教学论",
+      "type": "discipline"
+    },
+    {
+      "id": "表格9 - （4）比较教育学",
+      "type": "discipline"
+    },
+    {
+      "id": "表格10 - （5）学前教育学",
+      "type": "discipline"
+    },
+    {
+      "id": "表格11 - （6）高等教育学专业",
+      "type": "discipline"
+    },
+    {
+      "id": "表格12 - Table_12",
+      "type": "discipline"
+    },
+    {
+      "id": "表格13 - （8）职业技术教育学",
+      "type": "discipline"
+    },
+    {
+      "id": "表格14 - （9）特殊教育学",
+      "type": "discipline"
+    },
+    {
+      "id": "学位基础课",
+      "type": "category"
+    },
+    {
+      "id": "学位专业课",
+      "type": "category"
+    },
+    {
+      "id": NaN,
+      "type": "category"
+    },
+    {
+      "id": "2",
+      "type": "category"
+    }
+  ],
+  "edges": [
+    {
+      "source": "---",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "---",
+      "target": "---",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育学原理专题",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育学原理专题",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育的心理学基础",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育的心理学基础",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育的技术学基础",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育的技术学基础",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育的经济学基础",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育的经济学基础",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育的管理学基础",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育的管理学基础",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育的历史发展",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育的历史发展",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "当代教育发展分析",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "当代教育发展分析",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "质性研究方法*",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "质性研究方法*",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "量化研究方法*",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "量化研究方法*",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "论文研究设计高级研讨课",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "论文研究设计高级研讨课",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学术发表研讨课",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学术发表研讨课",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育学科前沿发展",
+      "target": "表格4 - 1. 教育学研究生学位基础课",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育学科前沿发展",
+      "target": "学位基础课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育哲学专题研究",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育哲学专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育社会学原理",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育社会学原理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育社会学原著选读",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育社会学原著选读",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "德育原理专题研究",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "德育原理专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "公民教育研究",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "公民教育研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育法学专题",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育法学专题",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育政策分析",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育政策分析",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "家庭教育专题研究",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "家庭教育专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学术论文写作与规范",
+      "target": "表格5 - （1）教育学原理",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学术论文写作与规范",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "课程论专题研究",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "课程论专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教学论专题研究",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教学论专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教材研究热点问题与进展",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教材研究热点问题与进展",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育心理研究热点问题与新进展",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育心理研究热点问题与新进展",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学科教学专题研究",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学科教学专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "课程与教学管理",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "课程与教学管理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "课堂教学改进",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "课堂教学改进",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "校本课程开发",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "校本课程开发",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学生研究与指导",
+      "target": "表格6 - （2）-1课程与教学论",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学生研究与指导",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "区域教育研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "区域教育研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "基础教育比较研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "基础教育比较研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "课程与教学比较研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "课程与教学比较研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "比较教育的理论与方法",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "比较教育的理论与方法",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育宏观决策比较研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育宏观决策比较研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "教育管理比较研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "教育管理比较研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高等教育比较研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育比较研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "比较教育学术写作",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "比较教育学术写作",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "国际与发展教育研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "国际与发展教育研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "比较教育学科经典研读",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "比较教育学科经典研读",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "国际理解教育的理论与实践研究",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "国际理解教育的理论与实践研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "西方高等教育组织理论",
+      "target": "表格9 - （4）比较教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "西方高等教育组织理论",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "儿童发展理论与研究",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "儿童发展理论与研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学前教育原理",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学前教育原理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "幼儿园课程与教学研究",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "幼儿园课程与教学研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学前儿童家庭教育研究",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学前儿童家庭教育研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "托幼机构教师专业发展研究",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "托幼机构教师专业发展研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学前教育研究前沿",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学前教育研究前沿",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "学前教育研究方法",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "学前教育学术论文写作与规范",
+      "target": "表格10 - （5）学前教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育原理",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育原理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高等教育管理研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育管理研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "中国高等教育专题研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "中国高等教育专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高等教育社会学专题研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育社会学专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高校教师发展与管理",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高校教师发展与管理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高校学生事务管理研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高校学生事务管理研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高校组织与制度专题研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高校组织与制度专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高校教学理论与评价专题研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高校教学理论与评价专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "国际视野下的高等教育理论与探索专题研究",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "国际视野下的高等教育理论与探索专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高等教育法律与财政改革专题",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高等教育法律与财政改革专题",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "高教政策与管理学术研究前沿",
+      "target": "表格11 - （6）高等教育学专业",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "高教政策与管理学术研究前沿",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人学习与心理",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人学习与心理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人教育发展史",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人教育发展史",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "企业培训与工作场所学习",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "企业培训与工作场所学习",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人数字化与在线学习",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人数字化与在线学习",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人教育学专题研究",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人教育学专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "终身学习理论与学习社会建设研究",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "终身学习理论与学习社会建设研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人创造力发展",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人创造力发展",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "成人教育学术论文写作与规范",
+      "target": "表格12 - Table_12",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "成人教育学术论文写作与规范",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育原理",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育原理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育课程与教学论",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育课程与教学论",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育经济学",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育经济学",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育教学设计",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育教学设计",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育改革与发展专题研究",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育改革与发展专题研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "比较职业教育",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "比较职业教育",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育信息化与数字化学习",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育信息化与数字化学习",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业与学习",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业与学习",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业资格研究与能力诊断",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业资格研究与能力诊断",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "职业教育学术论文写作与规范",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "职业教育学术论文写作与规范",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "春",
+      "target": "表格13 - （8）职业技术教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "春",
+      "target": "2",
+      "relation": "shared_by"
+    },
+    {
+      "source": "特殊教育学原理",
+      "target": "表格14 - （9）特殊教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "特殊教育学原理",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "特殊教育研究方法",
+      "target": "表格14 - （9）特殊教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "特殊教育研究方法",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "特殊教育课程与教学研究",
+      "target": "表格14 - （9）特殊教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "特殊教育课程与教学研究",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "特殊教育研究前沿专题",
+      "target": "表格14 - （9）特殊教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "特殊教育研究前沿专题",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    },
+    {
+      "source": "特殊教育论文写作",
+      "target": "表格14 - （9）特殊教育学",
+      "relation": "belongs_to"
+    },
+    {
+      "source": "特殊教育论文写作",
+      "target": "学位专业课",
+      "relation": "shared_by"
+    }
+  ]
+}
