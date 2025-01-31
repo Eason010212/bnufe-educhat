@@ -19,7 +19,7 @@ const AGENTS = {
         systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。相关资料：{context}。',
         icon: 'static/img/course-agent.jpg'
     },
-    scholarship: {
+    scholar: {
         name: '奖助信息助手',
         model: 'deepseek-chat',
         temperature: 0.6,
@@ -40,7 +40,7 @@ let isGenerating = false;
 let chatHistory = {
     general: [],
     course: [],
-    scholarship: [],
+    scholar: [],
     degree: []
 };
 
