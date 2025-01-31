@@ -93,6 +93,24 @@ body{
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
 
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.agent-icon.active {
+    animation: pulse 1s infinite; /* 1秒完成一次循环，无限重复 */
+    border-color: #f1c40f; /* 激活时的边框颜色 */
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.6); /* 激活时的阴影效果 */
+}
+
 .dia-agent-icon {
     width: 60px;
     height: 60px;

@@ -9,26 +9,29 @@ const AGENTS = {
         name: '通用问答助手',
         model: 'deepseek-chat',
         temperature: 0.7,
-        systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。相关资料：{context}。',
+        systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。',
         icon: 'static/img/logo.png'
     },
     course: {
         name: '课程问答助手',
         model: 'deepseek-chat',
         temperature: 0.5,
-        systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。相关资料：{context}。'
+        systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。相关资料：{context}。',
+        icon: 'static/img/course-agent.jpg'
     },
     scholarship: {
         name: '奖助信息助手',
         model: 'deepseek-chat',
         temperature: 0.6,
-        systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。相关资料：{context}。'
+        systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。相关资料：{context}。',
+        icon: 'static/img/scholar-agent.jpg'
     },
     degree: {
         name: '学位申请助手',
         model: 'deepseek-chat',
         temperature: 0.4,
-        systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。相关资料：{context}。'
+        systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。相关资料：{context}。',
+        icon: 'static/img/degree-agent.jpg'
     }
 };
 
@@ -41,14 +44,18 @@ let chatHistory = {
     degree: []
 };
 
-// 切换智能体逻辑
-function switchAgent(agentId) {
-    currentAgent = agentId;
-    document.querySelectorAll('.agent-item').forEach(item => {
-        item.classList.toggle('active', item.dataset.agent === agentId);
-    });
-    document.getElementById('messageInput').value = `@${AGENTS[agentId].name} `;
-    document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
+function toggleAgentIconActivation(iconId, activate) {
+    const icon = document.getElementById(iconId); // 获取目标图标
+    if (!icon) {
+        console.error(`Icon with ID ${iconId} not found!`);
+        return;
+    }
+
+    if (activate) {
+        icon.classList.add('active'); // 添加激活样式
+    } else {
+        icon.classList.remove('active'); // 移除激活样式
+    }
 }
 
 // 发送消息逻辑
@@ -56,32 +63,81 @@ async function sendMessage() {
     if (isGenerating) return;
     
     const input = document.getElementById('messageInput');
+    currentAgent = 'general'
     const message = input.value.trim();
+    // 清空输入框
+    input.value = '';
     if (!message) return;
 
     isGenerating = true;
+    toggleAgentIconActivation('general', true);
     input.disabled = true;
-    switchAgent(currentAgent);
     try {
         // 添加用户消息
         addMessage(message, 'user');
-
-        // 第一步：获取检索结果
-        const searchResponse = await fetch(`${BACKEND_API}/api/search`, {
+        input.innerHTML = "";
+        var botMessage = createBotMessageContainer()
+        var prompt = `请判断以下问题的类型，只回答“课程”或“奖助”或“学位”或“通用”。
+        问题：${message}
+        问题类型：`;
+        const typeResponse = await fetch(API_ENDPOINT, {
             method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ query: message })
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
+            },
+            body: JSON.stringify({
+                model: AGENTS.general.model,
+                messages: [
+                    {
+                        role: "system",
+                        content: AGENTS.general.systemPrompt
+                    },
+                    { role: "user", content: prompt }
+                ],
+                temperature: AGENTS.general.temperature,
+                stream: false
+            })
         });
-        
-        if (!searchResponse.ok) throw new Error('检索失败');
-        const { contexts, sources } = await searchResponse.json();
-
-        // 显示检索上下文
-        displayRetrievedContexts(contexts, sources);
+        switch ((await typeResponse.json()).choices[0].message.content) {
+            case '课程':
+                currentAgent = 'course';
+                updateBotMessage(botMessage, "根据您的问题，即将接入课程问答助手为您回答。");
+                break;
+            case '奖助':
+                currentAgent = 'scholar';
+                updateBotMessage(botMessage, "根据您的问题，即将接入奖助信息助手为您回答。");
+                break;
+            case '学位':
+                currentAgent = 'degree';
+                updateBotMessage(botMessage, "根据您的问题，即将接入学位申请助手为您回答。");
+                break;
+            default:
+                currentAgent = 'general';
+        }
+        toggleAgentIconActivation('general', false);
+        toggleAgentIconActivation(`${currentAgent}`, true);
+        // 第一步：获取检索结果
+        if (currentAgent != 'general') {
+            const searchResponse = await fetch(`${BACKEND_API}/api/search`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ query: message })
+            });
+            if (!searchResponse.ok) throw new Error('检索失败');
+            const { contexts, sources } = await searchResponse.json();
+            // 显示检索上下文
+            displayRetrievedContexts(contexts, sources);
+            botMessage = createBotMessageContainer();
+            await streamGenerateAnswer(message, contexts, botMessage);
+        }
 
         // 第二步：生成最终回答
-        const botMessage = createBotMessageContainer();
-        await streamGenerateAnswer(message, contexts, botMessage);
+        if (currentAgent == 'general') {
+            await streamGenerateAnswer(message, [], botMessage);
+        }
+        toggleAgentIconActivation(`${currentAgent}`, false);
+        
 
         // 保存到历史记录
         chatHistory[currentAgent].push(
