@@ -29,3 +29,19 @@
 ### update 2025.1.31
 更新前端样式
 
+### update 2025.2.7
+清洗了学校和学部的爬虫数据，整体成json格式，在app/knowledge下
+```json
+{
+    "text":"这里是原content的内容",
+    "metadata":{
+                "doc_type":"这里使用大语言模型自动编码，有四个选项：政策、流程、通知、FAQ",
+                "module_category":"这里使用大语言模型自动编码，有九个选项：招生、课程、实践、科研、答辩、就业、国际交流、专业、其他",
+                "level":"这里使用大语言模型自动编码，有三个选项：本科、硕士、博士",
+                "title":"这里是原json中title的内容",
+                "url": "这里是原json中url的内容",
+                "date": "这里是原json中date的内容",
+                "source":"研究生培养和修读指导问答版 O&A",
+            "spider_module_category":"这里是原json中category的内容"}
+}
+```
