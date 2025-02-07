@@ -41,7 +41,7 @@
                 "title":"这里是原json中title的内容",
                 "url": "这里是原json中url的内容",
                 "date": "这里是原json中date的内容",
-                "source":"研究生培养和修读指导问答版 O&A",
+                "source":"应该是分chunk之后的来源文件ID，还没有分块所以这里是空",
             "spider_module_category":"这里是原json中category的内容"}
 }
 ```
