@@ -45,6 +45,29 @@ body{
     padding: 12px;
     border-radius: 4px;
 }
+.rag-summary {
+    cursor: pointer;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.rag-summary:hover {
+    background-color: #e0e0e0;
+}
+
+.rag-context-container {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.rag-context {
+    margin-bottom: 10px;
+}
+
 .context-source {
     font-size: 0.8em;
     color: #6c757d;
@@ -131,7 +154,7 @@ body{
 
 /* 聊天容器 */
 .chat-container {
-    height: 65vh;
+    height: 60vh;
     overflow-y: auto;
     background-color: #ffffff;
     border-radius: 12px;

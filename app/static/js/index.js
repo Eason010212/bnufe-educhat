@@ -149,11 +149,29 @@ async function sendMessage() {
         input.focus();
     }
 }
-
+function quickQuestion(question) {
+    const input = document.getElementById('messageInput');
+    input.value = question; // 将问题填入输入框
+    sendMessage(); // 直接发送问题
+}
 // 显示检索结果
 function displayRetrievedContexts(contexts, sources) {
     const container = document.getElementById('chatContainer');
     
+    // 创建折叠标题
+    const summaryDiv = document.createElement('div');
+    summaryDiv.className = 'rag-summary';
+    summaryDiv.innerHTML = `
+        <i class="bi bi-file-text"></i>
+        检索到${sources.length}条参考内容
+    `;
+    container.appendChild(summaryDiv);
+
+    // 创建折叠内容容器
+    const contextContainer = document.createElement('div');
+    contextContainer.className = 'rag-context-container';
+    contextContainer.style.display = 'none'; // 默认隐藏
+
     contexts.forEach((text, index) => {
         const contextDiv = document.createElement('div');
         contextDiv.className = 'rag-context';
@@ -164,8 +182,27 @@ function displayRetrievedContexts(contexts, sources) {
             </div>
             <div class="context-content">${truncateText(text, 150)}</div>
         `;
-        container.appendChild(contextDiv);
+        contextContainer.appendChild(contextDiv);
     });
+
+    container.appendChild(contextContainer);
+
+    // 添加点击事件来展开/折叠
+    summaryDiv.addEventListener('click', () => {
+        if (contextContainer.style.display === 'none') {
+            contextContainer.style.display = 'block';
+        } else {
+            contextContainer.style.display = 'none';
+        }
+    });
+}
+
+// 截断文本
+function truncateText(text, maxLength) {
+    if (text.length > maxLength) {
+        return text.substring(0, maxLength) + '...';
+    }
+    return text;
 }
 
 // 流式生成答案

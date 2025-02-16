@@ -110,7 +110,7 @@ class QAApplication:
         chunks = []
         for item in processed_process:
             chunks.append({
-                "text": item["text"],
+                "text": item["metadata"]["source"].replace(".docx", "")+item["text"],
                 "source": item["metadata"]["source"]
             })
         processed_qa = json.load(open("app/knowledge/Json/processed_qa.json", "r", encoding="utf8"))
@@ -122,7 +122,7 @@ class QAApplication:
         processed_rules = json.load(open("app/knowledge/Json/processed_rules.json", "r", encoding="utf8"))
         for item in processed_rules:
             chunks.append({
-                "text": item["text"],
+                "text": item["metadata"]["source"].replace(".docx", "")+item["text"],
                 "source": item["metadata"]["source"]
             })
         spider_afterclean = json.load(open("app/knowledge/Json/spider_afterclean.json", "r", encoding="utf8"))
@@ -134,11 +134,11 @@ class QAApplication:
         # 对于text长度大于500的，进行分chunk
         new_chunks = []
         for chunk in chunks:
-            if len(chunk["text"]) > 500:
+            if len(chunk["text"]) > 200:
                 words = re.split(r'\s+', chunk["text"])
-                for i in range(0, len(words), 500):
+                for i in range(0, len(words), 200):
                     new_chunk = {
-                        "text": " ".join(words[i:i+500]),
+                        "text": " ".join(words[i:i+200]),
                         "source": chunk["source"]
                     }
                     new_chunks.append(new_chunk)
