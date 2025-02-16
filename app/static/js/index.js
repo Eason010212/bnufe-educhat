@@ -1,34 +1,34 @@
 // 配置参数
-const DEEPSEEK_API_KEY = 'sk-f847e913edd24beab1ce626d5ab1b46d'; // 替换为真实API密钥
+const DEEPSEEK_API_KEY = 'sk-lyujrnaerwecqpojdalejrumqyjiyeqfudzgdpwviyectpcp'; // 替换为真实API密钥
 const BACKEND_API = '';
-const API_ENDPOINT = 'https://api.deepseek.com/v1/chat/completions';
+const API_ENDPOINT = 'https://api.siliconflow.cn/v1/chat/completions';
 
 // 智能体配置增强
 const AGENTS = {
     general: {
         name: '通用问答助手',
-        model: 'deepseek-chat',
+        model: 'Qwen/Qwen2.5-72B-Instruct',
         temperature: 0.7,
         systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。',
         icon: 'static/img/logo.png'
     },
     course: {
         name: '课程问答助手',
-        model: 'deepseek-chat',
+        model: 'Qwen/Qwen2.5-72B-Instruct',
         temperature: 0.5,
         systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。相关资料：{context}。',
         icon: 'static/img/course-agent.jpg'
     },
     scholar: {
         name: '奖助信息助手',
-        model: 'deepseek-chat',
+        model: 'Qwen/Qwen2.5-72B-Instruct',
         temperature: 0.6,
         systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。相关资料：{context}。',
         icon: 'static/img/scholar-agent.jpg'
     },
     degree: {
         name: '学位申请助手',
-        model: 'deepseek-chat',
+        model: 'Qwen/Qwen2.5-72B-Instruct',
         temperature: 0.4,
         systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。相关资料：{context}。',
         icon: 'static/img/degree-agent.jpg'
@@ -89,10 +89,6 @@ async function sendMessage() {
             body: JSON.stringify({
                 model: AGENTS.general.model,
                 messages: [
-                    {
-                        role: "system",
-                        content: AGENTS.general.systemPrompt
-                    },
                     { role: "user", content: prompt }
                 ],
                 temperature: AGENTS.general.temperature,

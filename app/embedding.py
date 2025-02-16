@@ -80,7 +80,7 @@ class VectorDB:
         """构建带元数据的索引"""
         self.texts = [chunk["text"] for chunk in chunks_with_meta]
         self.sources = [chunk["source"] for chunk in chunks_with_meta]
-        
+        print(len(self.texts))
         embeddings = self.encoder.encode(self.texts)
         dimension = embeddings.shape[1]
         self.index = faiss.IndexFlatL2(dimension)
@@ -106,14 +106,45 @@ class QAApplication:
         # 加载带元数据的文档
         # documents = self.file_processor.load_documents(knowledge_dir)
         # chunks = self._chunk_text_with_meta(documents)
-        df = pd.read_csv("fe-chunk/chunks.csv")
+        processed_process = json.load(open("app/knowledge/Json/processed_process.json", "r", encoding="utf8"))
         chunks = []
-        for index, row in df.iterrows():
+        for item in processed_process:
             chunks.append({
-                "text": row["chunk_content"],
-                "source": row["document_id"]
+                "text": item["text"],
+                "source": item["metadata"]["source"]
             })
-        self.vector_db.build_index(chunks)
+        processed_qa = json.load(open("app/knowledge/Json/processed_qa.json", "r", encoding="utf8"))
+        for item in processed_qa:
+            chunks.append({
+                "text": item["text"],
+                "source": item["metadata"]["source"]
+            })
+        processed_rules = json.load(open("app/knowledge/Json/processed_rules.json", "r", encoding="utf8"))
+        for item in processed_rules:
+            chunks.append({
+                "text": item["text"],
+                "source": item["metadata"]["source"]
+            })
+        spider_afterclean = json.load(open("app/knowledge/Json/spider_afterclean.json", "r", encoding="utf8"))
+        for item in spider_afterclean:
+            chunks.append({
+                "text": item["text"],
+                "source": item["metadata"]["title"] + " " + item["metadata"]["url"]
+            })
+        # 对于text长度大于500的，进行分chunk
+        new_chunks = []
+        for chunk in chunks:
+            if len(chunk["text"]) > 500:
+                words = re.split(r'\s+', chunk["text"])
+                for i in range(0, len(words), 500):
+                    new_chunk = {
+                        "text": " ".join(words[i:i+500]),
+                        "source": chunk["source"]
+                    }
+                    new_chunks.append(new_chunk)
+            else:
+                new_chunks.append(chunk)
+        self.vector_db.build_index(new_chunks)
 
     def _chunk_text_with_meta(self, documents: List[Dict], chunk_size=500) -> List[Dict]:
         """生成带来源的分块"""
