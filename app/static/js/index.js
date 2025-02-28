@@ -1,6 +1,58 @@
 // 配置参数
-const DEEPSEEK_API_KEY = 'sk-lyujrnaerwecqpojdalejrumqyjiyeqfudzgdpwviyectpcp'; // 替换为真实API密钥
+var DEEPSEEK_API_KEY = ''; // 替换为真实API密钥
 const BACKEND_API = '';
+var USER_ID = '';
+// 随机生成一个session_id
+const SESSION_ID = Math.random().toString(36).substring(2, 15);
+var message_seq = 0;
+// 弹出一个临时的登录框,artDialog
+function login() {
+    const dialog1 = dialog({
+        content: `
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username" style="margin-bottom:5px">用户名</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div> 
+                <div class="form-group">
+                    <label for="password" style="margin-bottom:5px">密码</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+            </form>
+        `,
+        cancel: false,
+        // 自定义样式
+        className: 'custom-dialog',
+    });
+    const form = document.getElementById('login-form');
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        // 请求/login接口，将返回的api_key存储到变量
+        fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username, password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message == "Login successful") {
+                DEEPSEEK_API_KEY = data.api_key;
+                USER_ID = username;
+                dialog1.close(); // 关闭对话框
+            } else {
+                alert(data.message);
+            }
+        })
+    })
+    dialog1.showModal();
+}
+login();
+
 const API_ENDPOINT = 'https://api.siliconflow.cn/v1/chat/completions';
 
 // 智能体配置增强
@@ -75,6 +127,18 @@ async function sendMessage() {
     try {
         // 添加用户消息
         addMessage(message, 'user');
+        // 请求saveMessage接口
+        fetch('/saveMessage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ content: message, userid: USER_ID, sessionid: SESSION_ID, role: 'user', seq: message_seq }),
+            success: (response) => {
+                console.log(response)
+            }
+        });
+        message_seq += 1;
         input.innerHTML = "";
         var botMessage = createBotMessageContainer()
         var prompt = `请判断以下问题的类型，只回答“课程”或“奖助”或“学位”或“通用”。
@@ -140,6 +204,19 @@ async function sendMessage() {
             { role: 'user', content: message },
             { role: 'assistant', content: botMessage.content.innerHTML }
         );
+
+        // 请求saveMessage接口
+        fetch('/saveMessage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ content: botMessage.content.innerHTML, userid: USER_ID, sessionid: SESSION_ID, role: currentAgent, seq: message_seq }),
+            success: (response) => {
+                console.log(response)
+            }
+        });
+        message_seq += 1;
 
     } catch (error) {
         addMessage(`请求失败: ${error.message}`, 'bot');

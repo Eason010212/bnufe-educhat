@@ -1,9 +1,16 @@
 # app.py
 from flask import Flask, request, jsonify, Response, send_from_directory
 from embedding import QAApplication
-app = Flask(__name__)
-QA = QAApplication("app/knowledge")
+# sqlite
+import sqlite3
+import os
+import dotenv
+import datetime
 
+app = Flask(__name__)
+api_key = dotenv.get_key('app/.env', 'API_KEY')
+print(api_key)
+QA = QAApplication("app/knowledge")
 @app.route('/')
 def index():
     return send_from_directory('static', 'index.html')
@@ -20,6 +27,91 @@ def handle_search():
         "contexts": results,
         "sources": sources
     })
+@app.route('/login', methods=['POST'])
+def handle_login():
+    """登录接口"""
+    data = request.json
+    if not data or 'username' not in data or 'password' not in data:
+        return jsonify({"error": "Missing username or password parameter"}), 400
+    # 检查用户名和密码是否正确(连接数据库进行验证)
+    conn = sqlite3.connect('app/db.sqlite')
+    c = conn.cursor()
+    c.execute('''
+        SELECT * FROM user WHERE userid = ? AND password = ?
+    ''', (data['username'], data['password']))
+    user = c.fetchone()
+    conn.close()
+    if user:
+        return jsonify({"message": "Login successful", "api_key":api_key}), 200
+    else:
+        return jsonify({"message": "Invalid username or password"}), 401
+        
+@app.route('/saveMessage', methods=['POST'])
+def handle_saveMessage():
+    """保存消息接口"""
+    data = request.json
+    if not data or 'userid' not in data or 'sessionid' not in data or 'content' not in data or 'role' not in data or 'seq' not in data:
+        return jsonify({"error": "Missing parameter"}), 400
+    conn = sqlite3.connect('app/db.sqlite')
+    c = conn.cursor()
+    c.execute('''
+        INSERT INTO dialog (userid, sessionid, content, role, seq, create_time)
+        VALUES (?, ?, ?, ?, ?, ?)
+    ''', (data['userid'], data['sessionid'], data['content'], data['role'], data['seq'], datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Message saved successfully"}), 200
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    if not os.path.exists('app/db.sqlite'):
+        # 连接到数据库（如果文件不存在会自动创建）
+        conn = sqlite3.connect('app/db.sqlite')
+        c = conn.cursor()
+        # 创建 user 表
+        c.execute('''
+            CREATE TABLE user (
+                userid TEXT PRIMARY KEY,
+                password TEXT NOT NULL,
+                create_time TEXT NOT NULL
+            )
+        ''')
+        admins = ['songyishen', 'hexinyi', 'niuxiaojie', 'tianyulin']
+        for admin in admins:
+            c.execute('''
+                INSERT INTO user (userid, password, create_time)
+                VALUES (?, ?, ?)
+            ''', (admin, 'admin', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+                
+        # 创建 dialog 表
+        c.execute('''
+            CREATE TABLE dialog (
+                dialogid INTEGER PRIMARY KEY AUTOINCREMENT,
+                userid TEXT NOT NULL,
+                sessionid TEXT NOT NULL,
+                content TEXT NOT NULL,
+                role TEXT NOT NULL,
+                seq INTEGER NOT NULL,
+                create_time TEXT NOT NULL,
+                FOREIGN KEY (userid) REFERENCES user (userid)
+            )
+        ''')
+        # 创建 comment 表
+        c.execute('''
+            CREATE TABLE comment (
+                commentid INTEGER PRIMARY KEY AUTOINCREMENT,
+                dialogid INTEGER NOT NULL,
+                level INTEGER NOT NULL,
+                create_time TEXT NOT NULL,
+                FOREIGN KEY (dialogid) REFERENCES dialog (dialogid)
+            )
+        ''')
+
+        # 提交更改并关闭连接
+        conn.commit()
+        conn.close()
+        print("数据库和表创建成功！")
+    else:
+        print("数据库已存在，无需重复创建。")
+    print("数据库连接成功！")
+    print("running...")
+    app.run(host='0.0.0.0', port=5000, debug=False)
