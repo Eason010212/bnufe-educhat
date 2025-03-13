@@ -328,7 +328,7 @@ async function streamGenerateAnswer(question, contexts, botMessage) {
                     const data = JSON.parse(line.substring(6));
                     if (data.choices[0].delta.content) {
                         fullResponse += data.choices[0].delta.content;
-                        updateBotMessage(botMessage, fullResponse);
+                        updateBotMessage(botMessage, fullResponse,false);
                     }
                 } catch (e) {
                     console.warn('解析错误:', e);
@@ -336,6 +336,8 @@ async function streamGenerateAnswer(question, contexts, botMessage) {
             }
         }
     }
+    //消息完全生成后，使用isComplete:true 更新一次
+    updateBotMessage(botMessage, fullResponse, true);
 }
 
 // 辅助函数
@@ -379,20 +381,83 @@ function createBotMessageContainer() {
 }
 
 // 更新消息内容
-function updateBotMessage(botMessage, content) {
+
+function updateBotMessage(botMessage, content, isComplete = false) {
+    // 更新消息内容
     botMessage.content.innerHTML = content
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') // 加粗
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')             // 斜体
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/\n/g, '<br>');
     
     if (content.length > 0 && botMessage.typing) {
         botMessage.typing.remove();
     }
-    
+
+    // 只在消息完全加载完成时添加评分组件
+    if (isComplete && !botMessage.content.querySelector('.thumbs-container')) {
+        const thumbsContainer = document.createElement('div');
+        thumbsContainer.className = 'thumbs-container';
+
+        const ratingText = document.createElement('span');
+        ratingText.className = 'rating-text';
+        ratingText.textContent = '这个回答有帮助吗？';
+        thumbsContainer.appendChild(ratingText);
+
+        const thumbsUp = document.createElement('button');
+        thumbsUp.className = 'rating-btn thumbs-up';
+        thumbsUp.title = '有帮助';
+        thumbsUp.innerHTML = '👍';
+        thumbsUp.onclick = function() {
+            this.classList.toggle('selected');
+            this.parentNode.querySelector('.thumbs-down').classList.remove('selected');
+            const dialogId = message_seq - 1;
+            fetch('/saveRating', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    userid: USER_ID,
+                    sessionid: SESSION_ID,
+                    dialogid: dialogId,
+                    rating: 1
+                })
+            });
+        };
+        thumbsContainer.appendChild(thumbsUp);
+
+        const thumbsDown = document.createElement('button');
+        thumbsDown.className = 'rating-btn thumbs-down';
+        thumbsDown.title = '需改进';
+        thumbsDown.innerHTML = '👎';
+        thumbsDown.onclick = function() {
+            this.classList.toggle('selected');
+            this.parentNode.querySelector('.thumbs-up').classList.remove('selected');
+            const dialogId = message_seq - 1;
+            fetch('/saveRating', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    userid: USER_ID,
+                    sessionid: SESSION_ID,
+                    dialogid: dialogId,
+                    rating: 0
+                })
+            });
+        };
+        thumbsContainer.appendChild(thumbsDown);
+
+        botMessage.content.appendChild(thumbsContainer);
+    }
+
+    // 保持滚动到底部
     document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
 }
+
 
 // 添加消息到界面
 function addMessage(content, sender) {
