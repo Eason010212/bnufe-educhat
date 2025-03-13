@@ -58,6 +58,26 @@ def handle_saveMessage():
         INSERT INTO dialog (userid, sessionid, content, role, seq, create_time)
         VALUES (?, ?, ?, ?, ?, ?)
     ''', (data['userid'], data['sessionid'], data['content'], data['role'], data['seq'], datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+    c.execute('SELECT last_insert_rowid()')
+    dialogid = c.fetchone()[0]
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Message saved successfully", "dialogid": dialogid}), 200
+
+@app.route('/saveComment', methods=['POST'])
+def handle_saveComment():
+    """保存消息接口"""
+    data = request.json
+    if not data or 'dialogid' not in data or 'level' not in data:
+        return jsonify({"error": "Missing parameter"}), 400
+    conn = sqlite3.connect('app/db.sqlite')
+    c = conn.cursor()
+    # 删除之前关于该对话的评论
+    c.execute('DELETE FROM comment WHERE dialogid = ?', (data['dialogid'],))
+    c.execute('''
+        INSERT INTO comment (dialogid, level, create_time)
+        VALUES (?, ?, ?)
+    ''', (data['dialogid'], data['level'], datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
     conn.commit()
     conn.close()
     return jsonify({"message": "Message saved successfully"}), 200

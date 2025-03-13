@@ -204,18 +204,74 @@ async function sendMessage() {
             { role: 'user', content: message },
             { role: 'assistant', content: botMessage.content.innerHTML }
         );
-
         // 请求saveMessage接口
         fetch('/saveMessage', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ content: botMessage.content.innerHTML, userid: USER_ID, sessionid: SESSION_ID, role: currentAgent, seq: message_seq }),
-            success: (response) => {
-                console.log(response)
+            body: JSON.stringify({ content: botMessage.content.innerHTML, userid: USER_ID, sessionid: SESSION_ID, role: currentAgent, seq: message_seq })
             }
-        });
+        ).then(response => {
+            // get json response
+            return response.json();
+        }).then(data => {
+            var dialogId = data.dialogid;
+            if (!botMessage.content.querySelector('.thumbs-container')) {
+                const thumbsContainer = document.createElement('div');
+                thumbsContainer.className = 'thumbs-container';
+            
+                const ratingText = document.createElement('span');
+                ratingText.className = 'rating-text';
+                ratingText.textContent = '这个回答有帮助吗？';
+                thumbsContainer.appendChild(ratingText);
+            
+                const thumbsUp = document.createElement('button');
+                thumbsUp.className = 'rating-btn thumbs-up';
+                thumbsUp.title = '有帮助';
+                thumbsUp.innerHTML = '👍';
+                thumbsUp.onclick = function() {
+                    this.classList.toggle('selected');
+                    this.parentNode.querySelector('.thumbs-down').classList.remove('selected');
+                    fetch('/saveComment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            userid: USER_ID,
+                            sessionid: SESSION_ID,
+                            dialogid: dialogId,
+                            level: 1
+                        })
+                    });
+                };
+                thumbsContainer.appendChild(thumbsUp);
+            
+                const thumbsDown = document.createElement('button');
+                thumbsDown.className = 'rating-btn thumbs-down';
+                thumbsDown.title = '需改进';
+                thumbsDown.innerHTML = '👎';
+                thumbsDown.onclick = function() {
+                    this.classList.toggle('selected');
+                    this.parentNode.querySelector('.thumbs-up').classList.remove('selected');
+                    fetch('/saveComment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            userid: USER_ID,
+                            sessionid: SESSION_ID,
+                            dialogid: dialogId,
+                            level: 0
+                        })
+                    });
+                };
+                thumbsContainer.appendChild(thumbsDown);
+                botMessage.content.appendChild(thumbsContainer);
+            }
+    })
         message_seq += 1;
 
     } catch (error) {
@@ -396,63 +452,7 @@ function updateBotMessage(botMessage, content, isComplete = false) {
     }
 
     // 只在消息完全加载完成时添加评分组件
-    if (isComplete && !botMessage.content.querySelector('.thumbs-container')) {
-        const thumbsContainer = document.createElement('div');
-        thumbsContainer.className = 'thumbs-container';
-
-        const ratingText = document.createElement('span');
-        ratingText.className = 'rating-text';
-        ratingText.textContent = '这个回答有帮助吗？';
-        thumbsContainer.appendChild(ratingText);
-
-        const thumbsUp = document.createElement('button');
-        thumbsUp.className = 'rating-btn thumbs-up';
-        thumbsUp.title = '有帮助';
-        thumbsUp.innerHTML = '👍';
-        thumbsUp.onclick = function() {
-            this.classList.toggle('selected');
-            this.parentNode.querySelector('.thumbs-down').classList.remove('selected');
-            const dialogId = message_seq - 1;
-            fetch('/saveRating', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    userid: USER_ID,
-                    sessionid: SESSION_ID,
-                    dialogid: dialogId,
-                    rating: 1
-                })
-            });
-        };
-        thumbsContainer.appendChild(thumbsUp);
-
-        const thumbsDown = document.createElement('button');
-        thumbsDown.className = 'rating-btn thumbs-down';
-        thumbsDown.title = '需改进';
-        thumbsDown.innerHTML = '👎';
-        thumbsDown.onclick = function() {
-            this.classList.toggle('selected');
-            this.parentNode.querySelector('.thumbs-up').classList.remove('selected');
-            const dialogId = message_seq - 1;
-            fetch('/saveRating', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    userid: USER_ID,
-                    sessionid: SESSION_ID,
-                    dialogid: dialogId,
-                    rating: 0
-                })
-            });
-        };
-        thumbsContainer.appendChild(thumbsDown);
-
-        botMessage.content.appendChild(thumbsContainer);
-    }
+    
 
     // 保持滚动到底部
     document.getElementById('chatContainer').scrollTop = document.getElementById('chatContainer').scrollHeight;
