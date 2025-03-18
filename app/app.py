@@ -22,7 +22,7 @@ def handle_search():
     if not data or 'query' not in data:
         return jsonify({"error": "Missing query parameter"}), 400
     
-    results, sources = QA.vector_db.search(data['query'], k=6)
+    results, sources = QA.vector_db.search(data['query'], k=10)
     return jsonify({
         "contexts": results,
         "sources": sources

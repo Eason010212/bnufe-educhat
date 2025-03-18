@@ -57,15 +57,21 @@ function login() {
                 if (user_seq % 4 == 1)
                 {
                     VERSION = 'v0.1.b';
+                    // hide #quick
+                    document.getElementById('quick').style.display = 'none'
                 }
                 else if (user_seq % 4 == 2)
                 {
                     VERSION = 'v0.1.c';
+                    document.getElementById('quick').style.display = 'none'
                 }
                 else if (user_seq % 4 == 3)
                 {
                     VERSION = 'v0.1.d';
                 }
+                // #userid 显示用户id
+                document.getElementById('userid').textContent = `用户ID: ${USER_ID}`;
+                document.getElementById('version').textContent = `版本: ${VERSION}`;
                 // 将用户名和密码存储到 localStorage
                 localStorage.setItem('username', username);
                 localStorage.setItem('password', password);
@@ -94,6 +100,14 @@ function login() {
     }
 }
 login();
+function logout() {
+    // 清除 localStorage 中的用户名和密码
+    localStorage.removeItem('username');
+    localStorage.removeItem('password');
+    window.location.reload();
+}
+
+
 function showContext(content, source) {
     // 创建一个 div 容器来包裹内容
     const contentDiv = document.createElement("div");
@@ -521,11 +535,9 @@ function updateBotMessage(botMessage, content, isComplete = false, contexts = []
     botMessage.content.innerHTML = content
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>')
-        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
         .replace(/&lt;ref&gt;(\d+)&lt;\/ref&gt;/g, (match, p1) => {
+            if(VERSION == 'v0.1.c' || VERSION == "v0.1.d")
+                return ""
             const index = parseInt(p1, 10) - 1;
             var link = document.createElement('a');
             link.href = `javascript:showContext('${contexts[index]}', '${sources[index]}')`
@@ -534,6 +546,10 @@ function updateBotMessage(botMessage, content, isComplete = false, contexts = []
             link.innerHTML = RAG_ICON
             return link.outerHTML; 
         })
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/\n/g, '<br>')
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
         
     
     if (content.length > 0 && botMessage.typing) {
@@ -578,3 +594,4 @@ function addMessage(content, sender) {
 }
 
 updateBotMessage(createBotMessageContainer(), "你好，欢迎来到教育学部教务智能群聊~")
+

@@ -119,6 +119,12 @@ class QAApplication:
                 "text": item["text"],
                 "source": item["metadata"]["source"]
             })
+        qq_faq = json.load(open("app/knowledge/Json/qq_faq.json", "r", encoding="utf8"))
+        for item in qq_faq:
+            chunks.append({
+                "text": item["text"],
+                "source": item["metadata"]["source"]
+            })
         processed_rules = json.load(open("app/knowledge/Json/processed_rules.json", "r", encoding="utf8"))
         for item in processed_rules:
             chunks.append({
@@ -130,6 +136,12 @@ class QAApplication:
             chunks.append({
                 "text": item["text"],
                 "source": item["metadata"]["title"] + " " + item["metadata"]["url"]
+            })
+        courses = json.load(open("app/knowledge/Json/course.json", "r", encoding="utf-8-sig"))
+        for item in courses:
+            chunks.append({
+                "text": item["text"] + json.dumps(item["metadata"]),
+                "source": "课程信息"
             })
         # 对于text长度大于500的，进行分chunk
         new_chunks = []
