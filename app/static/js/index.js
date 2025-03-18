@@ -150,7 +150,7 @@ const AGENTS = {
         model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。',
-        icon: 'static/img/logo.png'
+        icon: 'static/img/general-agent.jpg'
     },
     course: {
         name: '课程问答助手',
