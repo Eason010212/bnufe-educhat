@@ -2,35 +2,44 @@
 var DEEPSEEK_API_KEY = ''; // 替换为真实API密钥
 const BACKEND_API = '';
 var USER_ID = '';
+var VERSION = 'v0.1.a';
 // 随机生成一个session_id
 const SESSION_ID = Math.random().toString(36).substring(2, 15);
 var message_seq = 0;
+
+const RAG_ICON = '<svg data-v-933efebc="" xmlns="http://www.w3.org/2000/svg" class="icon rag-icon" viewBox="0 0 1024 1024"><path fill="currentColor" d="M183.255 363.315c41.78-30.064 90.767-39.731 123.945-39.731h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-21.381 0-54.313 6.717-80.855 25.805-24.658 17.776-46.121 47.636-46.121 101.171s21.463 83.395 46.121 101.171c26.542 19.088 59.474 25.805 80.855 25.805h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-33.178 0-82.207-9.667-123.945-39.731-43.581-31.417-76.759-83.436-76.759-160.973s33.178-129.597 76.759-160.973m414.761-2.867a36.864 36.864 0 0 1 36.864-36.864h81.92c33.178 0 82.166 9.667 123.945 39.731 43.622 31.376 76.759 83.436 76.759 160.973s-33.178 129.556-76.759 160.973c-41.78 30.064-90.726 39.731-123.945 39.731h-81.92a36.864 36.864 0 0 1 0-73.728h81.92c21.422 0 54.313-6.717 80.855-25.805 24.658-17.776 46.121-47.636 46.121-101.171s-21.463-83.436-46.121-101.171c-26.542-19.088-59.433-25.805-80.855-25.805h-81.92a36.864 36.864 0 0 1-36.864-36.864m-286.72 163.84a36.864 36.864 0 0 1 36.864-36.864h327.68a36.864 36.864 0 1 1 0 73.728H348.16a36.864 36.864 0 0 1-36.864-36.864"></path></svg>'
+
 // 弹出一个临时的登录框,artDialog
 function login() {
+    // 检查 localStorage 中是否有保存的用户名和密码
+    const savedUsername = localStorage.getItem('username');
+    const savedPassword = localStorage.getItem('password');
+
     const dialog1 = dialog({
         content: `
             <form id="login-form">
                 <div class="form-group">
                     <label for="username" style="margin-bottom:5px">用户名</label>
-                    <input type="text" class="form-control" id="username" name="username" required>
+                    <input type="text" class="form-control" id="username" name="username" required value="${savedUsername || ''}">
                 </div> 
                 <div class="form-group">
                     <label for="password" style="margin-bottom:5px">密码</label>
-                    <input type="password" class="form-control" id="password" name="password" required>
+                    <input type="password" class="form-control" id="password" name="password" required value="${savedPassword || ''}">
                 </div>
                 <button type="submit" class="btn btn-primary">登录</button>
             </form>
         `,
         cancel: false,
-        // 自定义样式
         className: 'custom-dialog',
     });
+    // 如果有保存的用户名和密码，则直接登录
+    
     const form = document.getElementById('login-form');
     form.addEventListener('submit', function(event) {
         event.preventDefault();
         const username = document.getElementById('username').value;
         const password = document.getElementById('password').value;
-        // 请求/login接口，将返回的api_key存储到变量
+        // 请求 /login 接口
         fetch('/login', {
             method: 'POST',
             headers: {
@@ -41,17 +50,82 @@ function login() {
         .then(response => response.json())
         .then(data => {
             if (data.message == "Login successful") {
+                // 存储 api_key 和用户信息
                 DEEPSEEK_API_KEY = data.api_key;
                 USER_ID = username;
+                var user_seq = parseInt(USER_ID.replace("user", ""));
+                if (user_seq % 4 == 1)
+                {
+                    VERSION = 'v0.1.b';
+                }
+                else if (user_seq % 4 == 2)
+                {
+                    VERSION = 'v0.1.c';
+                }
+                else if (user_seq % 4 == 3)
+                {
+                    VERSION = 'v0.1.d';
+                }
+                // 将用户名和密码存储到 localStorage
+                localStorage.setItem('username', username);
+                localStorage.setItem('password', password);
+
                 dialog1.close(); // 关闭对话框
             } else {
                 alert(data.message);
             }
         })
-    })
+        .catch(error => {
+            console.error('登录失败:', error);
+            alert('登录失败，请检查网络或联系管理员。');
+        });
+    });
     dialog1.showModal();
+    if (savedUsername && savedPassword) {
+        // 点击登录按钮，type=submit
+        // 查找内容为“登录”的按钮，然后模拟点击
+        var buttons = document.querySelectorAll('button');
+        for (var i = 0; i < buttons.length; i++) {
+            if (buttons[i].textContent === '登录') {
+                buttons[i].click();
+                break;
+            }
+        }
+    }
 }
 login();
+function showContext(content, source) {
+    // 创建一个 div 容器来包裹内容
+    const contentDiv = document.createElement("div");
+    contentDiv.innerHTML = content;
+    // 文字左对齐
+    contentDiv.style.textAlign = 'left';
+
+    // 创建对话框内容
+    const dialogContent = `
+        <div class="dia-div">
+            <p>来源：${source}</p>
+            <p>内容</p>
+            ${contentDiv.outerHTML} <!-- 将 content 包裹在 div 中 -->
+        </div>
+    `;
+
+    // 创建并显示对话框
+    var dialog2 = dialog({
+        content: dialogContent,
+        width: 600,
+        className: 'custom-dialog'
+    });
+    dialog2.showModal();
+    // 向.dia-div中添加关闭按钮
+    const closeBtn = document.createElement('button');
+    closeBtn.textContent = '关闭';
+    closeBtn.className = 'btn btn-danger';
+    closeBtn.addEventListener('click', function() {
+        dialog2.close().remove();
+    })
+    document.querySelector('.dia-div').appendChild(closeBtn);
+}
 
 const API_ENDPOINT = 'https://api.siliconflow.cn/v1/chat/completions';
 
@@ -59,30 +133,30 @@ const API_ENDPOINT = 'https://api.siliconflow.cn/v1/chat/completions';
 const AGENTS = {
     general: {
         name: '通用问答助手',
-        model: 'Qwen/Qwen2.5-72B-Instruct',
+        model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。',
         icon: 'static/img/logo.png'
     },
     course: {
         name: '课程问答助手',
-        model: 'Qwen/Qwen2.5-72B-Instruct',
-        temperature: 0.5,
-        systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。相关资料：{context}。',
+        model: 'Pro/deepseek-ai/DeepSeek-V3',
+        temperature: 0.7,
+        systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
         icon: 'static/img/course-agent.jpg'
     },
     scholar: {
         name: '奖助信息助手',
-        model: 'Qwen/Qwen2.5-72B-Instruct',
-        temperature: 0.6,
-        systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。相关资料：{context}。',
+        model: 'Pro/deepseek-ai/DeepSeek-V3',
+        temperature: 0.7,
+        systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
         icon: 'static/img/scholar-agent.jpg'
     },
     degree: {
         name: '学位申请助手',
-        model: 'Qwen/Qwen2.5-72B-Instruct',
-        temperature: 0.4,
-        systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。相关资料：{context}。',
+        model: 'Pro/deepseek-ai/DeepSeek-V3',
+        temperature: 0.7,
+        systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
         icon: 'static/img/degree-agent.jpg'
     }
 };
@@ -189,12 +263,12 @@ async function sendMessage() {
             // 显示检索上下文
             displayRetrievedContexts(contexts, sources);
             botMessage = createBotMessageContainer();
-            await streamGenerateAnswer(message, contexts, botMessage);
+            await streamGenerateAnswer(message, contexts, sources, botMessage);
         }
 
         // 第二步：生成最终回答
         if (currentAgent == 'general') {
-            await streamGenerateAnswer(message, [], botMessage);
+            await streamGenerateAnswer(message, [], [], botMessage);
         }
         toggleAgentIconActivation(`${currentAgent}`, false);
         
@@ -339,7 +413,11 @@ function truncateText(text, maxLength) {
 }
 
 // 流式生成答案
-async function streamGenerateAnswer(question, contexts, botMessage) {        
+async function streamGenerateAnswer(question, contexts, sources, botMessage) {       
+    var contextStr = "";
+    for (var i = 0; i < contexts.length; i++) {
+        contextStr += (i + 1) + "：" + contexts[i] + "（来源：" + sources[i] + "）\n";
+    }
     const response = await fetch(API_ENDPOINT, {
         method: 'POST',
         headers: {
@@ -352,7 +430,7 @@ async function streamGenerateAnswer(question, contexts, botMessage) {
                 { 
                     role: "system", 
                     content: AGENTS[currentAgent].systemPrompt
-                        .replace('{context}', contexts.join('\n'))
+                        .replace('{context}', contextStr)
                         .replace('{question}', question)
                 },
                 ...chatHistory[currentAgent],
@@ -384,7 +462,7 @@ async function streamGenerateAnswer(question, contexts, botMessage) {
                     const data = JSON.parse(line.substring(6));
                     if (data.choices[0].delta.content) {
                         fullResponse += data.choices[0].delta.content;
-                        updateBotMessage(botMessage, fullResponse,false);
+                        updateBotMessage(botMessage, fullResponse, false, contexts, sources);
                     }
                 } catch (e) {
                     console.warn('解析错误:', e);
@@ -393,7 +471,7 @@ async function streamGenerateAnswer(question, contexts, botMessage) {
         }
     }
     //消息完全生成后，使用isComplete:true 更新一次
-    updateBotMessage(botMessage, fullResponse, true);
+    updateBotMessage(botMessage, fullResponse, true, contexts, sources);
 }
 
 // 辅助函数
@@ -438,14 +516,25 @@ function createBotMessageContainer() {
 
 // 更新消息内容
 
-function updateBotMessage(botMessage, content, isComplete = false) {
+function updateBotMessage(botMessage, content, isComplete = false, contexts = [], sources = []) {
     // 更新消息内容
     botMessage.content.innerHTML = content
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/\n/g, '<br>');
+        .replace(/\n/g, '<br>')
+        .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
+        .replace(/&lt;ref&gt;(\d+)&lt;\/ref&gt;/g, (match, p1) => {
+            const index = parseInt(p1, 10) - 1;
+            var link = document.createElement('a');
+            link.href = `javascript:showContext('${contexts[index]}', '${sources[index]}')`
+            link.title = `查看参考资料: ${sources[index]}`;
+            // svg icon
+            link.innerHTML = RAG_ICON
+            return link.outerHTML; 
+        })
+        
     
     if (content.length > 0 && botMessage.typing) {
         botMessage.typing.remove();
@@ -471,7 +560,10 @@ function addMessage(content, sender) {
     bubble.className = `bubble ${isBot ? 'bot-bubble' : 'user-bubble'}`;
     
     const contentDiv = document.createElement('div');
-    contentDiv.innerHTML = content.replace(/@(\w+)/g, '<span class="text-primary">@$1</span>');
+    content = content.replace(/@(\w+)/g, '<span class="text-primary">@$1</span>');
+    // 检测markdown超链接
+    content = content.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>');
+    contentDiv.innerHTML = content;
 
     const timeDiv = document.createElement('div');
     timeDiv.className = 'text-muted mt-2 small';

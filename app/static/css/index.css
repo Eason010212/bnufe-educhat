@@ -4,6 +4,10 @@
     font-weight: 400;
     font-style: normal;
 }
+.rag-icon{
+    width: 16px;
+    height: 16px;
+}
 .dot-flashing {
     display: inline-block;
     width: 10px;
@@ -244,7 +248,7 @@ body{
     opacity: 0.6;
 }
 
-#login-form{
+#login-form, .dia-div{
     background: white;
     border-radius: 10px;
     padding:20px;
