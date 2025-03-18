@@ -290,7 +290,7 @@ async function sendMessage() {
         // 保存到历史记录
         chatHistory[currentAgent].push(
             { role: 'user', content: message },
-            { role: 'assistant', content: botMessage.content.innerHTML }
+            { role: 'assistant', content: botMessage.content.innerHTML.replace(/<a[\s\S]*?<\/svg><\/a>/g, '') }
         );
         // 请求saveMessage接口
         fetch('/saveMessage', {
@@ -298,7 +298,7 @@ async function sendMessage() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ content: botMessage.content.innerHTML, userid: USER_ID, sessionid: SESSION_ID, role: currentAgent, seq: message_seq })
+            body: JSON.stringify({ content: botMessage.content.innerHTML.replace(/<a[\s\S]*?<\/svg><\/a>/g, ''), userid: USER_ID, sessionid: SESSION_ID, role: currentAgent, seq: message_seq })
             }
         ).then(response => {
             // get json response
@@ -533,9 +533,7 @@ function createBotMessageContainer() {
 function updateBotMessage(botMessage, content, isComplete = false, contexts = [], sources = []) {
     // 更新消息内容
     botMessage.content.innerHTML = content
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/&lt;ref&gt;(\d+)&lt;\/ref&gt;/g, (match, p1) => {
+        .replace(/<ref>(\d+)<\/ref>/g, (match, p1) => {
             if(VERSION == 'v0.1.c' || VERSION == "v0.1.d")
                 return ""
             const index = parseInt(p1, 10) - 1;
