@@ -593,3 +593,52 @@ function addMessage(content, sender) {
 
 updateBotMessage(createBotMessageContainer(), "你好，欢迎来到教育学部教务智能群聊~")
 
+function newConversation() {
+    // 创建新对话逻辑
+    const conversationList = document.getElementById('conversation-list');
+    const newId = Date.now();
+    const newConversation = document.createElement('div');
+    newConversation.className = 'conversation-item active';
+    newConversation.setAttribute('data-id', newId);
+    newConversation.innerHTML = `新对话 <span class="conversation-time">刚刚</span>`;
+    
+    // 先将所有对话项取消active状态
+    document.querySelectorAll('.conversation-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // 添加新对话并置顶
+    conversationList.insertBefore(newConversation, conversationList.firstChild);
+    
+    // 清空当前聊天内容
+    document.querySelector('.chat-container .message').innerHTML = '';
+    
+    // 添加点击事件
+    newConversation.addEventListener('click', function() {
+        selectConversation(newId);
+    });
+    
+    // 可以在这里添加AJAX请求保存新对话到服务器
+}
+
+function selectConversation(conversationId) {
+    // 选择对话逻辑
+    document.querySelectorAll('.conversation-item').forEach(item => {
+        item.classList.remove('active');
+        if(item.getAttribute('data-id') == conversationId) {
+            item.classList.add('active');
+        }
+    });
+    
+    // 这里可以添加AJAX请求获取该对话的历史消息
+}
+
+// 为现有对话项添加点击事件
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.conversation-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const conversationId = this.getAttribute('data-id');
+            selectConversation(conversationId);
+        });
+    });
+});

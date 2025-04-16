@@ -14,15 +14,56 @@
 </head>
 <body>
 
-<div class="container py-4">
-    <div id="user" style="position: fixed; right: 0; top: 0; padding: 10px; background-color: rgba(255, 255, 255, 0.5); border-radius: 5px;">
-        <p id="userid">用户：</p>
-        <p id="version">版本：</p>
-        <button class="btn btn-outline-danger btn-sm" onclick="logout()">退出登录</button>
+<!-- 左侧边栏 -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <p class="agent-title">智能教务群聊</p>
+        <button class="btn btn-primary new-chat-btn" onclick="newConversation()">
+            <i class="bi bi-plus-lg"></i> 新建对话
+        </button>
     </div>
+    
+    <div class="conversation-list-container">
+        <div class="conversation-title">
+            <span>历史对话</span>
+            <i class="bi bi-search" title="搜索对话"></i>
+        </div>
+        
+        <div id="conversation-list">
+            <!-- 示例对话项 -->
+            <div class="conversation-item active" data-id="1">
+                培养方案相关问题 <span class="conversation-time">今天 10:30</span>
+            </div>
+            <div class="conversation-item" data-id="2">
+                关于课程免修的咨询 <span class="conversation-time">昨天 15:45</span>
+            </div>
+            <div class="conversation-item" data-id="3">
+                奖学金申请流程 <span class="conversation-time">2023/5/10</span>
+            </div>
+            <div class="conversation-item" data-id="4">
+                学位论文格式要求 <span class="conversation-time">2023/5/8</span>
+            </div>
+            <div class="conversation-item" data-id="5">
+                实习学分认定问题 <span class="conversation-time">2023/5/5</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 用户信息区域 - 移至左侧底部 -->
+    <div class="user-info">
+        <p id="userid"><i class="bi bi-person-fill"></i> 用户：张三</p>
+        <p id="version"><i class="bi bi-info-circle-fill"></i> 版本：v2.1.0</p>
+        <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i> 退出登录
+        </button>
+    </div>
+</div>
+
+<!-- 主内容区 -->
+<div class="main-content">
     <!-- 智能体导航 -->
     <div class="agent-nav">
-        <p class="agent-title">教育学部教务智能群聊（4）</p>
+        <p class="agent-title">新对话</p>
         <div>
             <img src="static/img/general-agent.jpg" class="agent-icon" data-agent="general" id="general" title="通用问答助手"></img>
             <img src="static/img/course-agent.jpg" class="agent-icon" data-agent="course" id="course" title="课程问答助手"></img>
