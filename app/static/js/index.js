@@ -4,7 +4,7 @@ const BACKEND_API = '';
 var USER_ID = '';
 var VERSION = 'v0.1.a';
 // 随机生成一个session_id
-const SESSION_ID = Math.random().toString(36).substring(2, 15);
+var SESSION_ID = Math.random().toString(36).substring(2, 15);
 var message_seq = 0;
 
 const RAG_ICON = '<svg data-v-933efebc="" xmlns="http://www.w3.org/2000/svg" class="icon rag-icon" viewBox="0 0 1024 1024"><path fill="currentColor" d="M183.255 363.315c41.78-30.064 90.767-39.731 123.945-39.731h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-21.381 0-54.313 6.717-80.855 25.805-24.658 17.776-46.121 47.636-46.121 101.171s21.463 83.395 46.121 101.171c26.542 19.088 59.474 25.805 80.855 25.805h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-33.178 0-82.207-9.667-123.945-39.731-43.581-31.417-76.759-83.436-76.759-160.973s33.178-129.597 76.759-160.973m414.761-2.867a36.864 36.864 0 0 1 36.864-36.864h81.92c33.178 0 82.166 9.667 123.945 39.731 43.622 31.376 76.759 83.436 76.759 160.973s-33.178 129.556-76.759 160.973c-41.78 30.064-90.726 39.731-123.945 39.731h-81.92a36.864 36.864 0 0 1 0-73.728h81.92c21.422 0 54.313-6.717 80.855-25.805 24.658-17.776 46.121-47.636 46.121-101.171s-21.463-83.436-46.121-101.171c-26.542-19.088-59.433-25.805-80.855-25.805h-81.92a36.864 36.864 0 0 1-36.864-36.864m-286.72 163.84a36.864 36.864 0 0 1 36.864-36.864h327.68a36.864 36.864 0 1 1 0 73.728H348.16a36.864 36.864 0 0 1-36.864-36.864"></path></svg>'
@@ -54,29 +54,15 @@ function login() {
                 DEEPSEEK_API_KEY = data.api_key;
                 USER_ID = username;
                 var user_seq = parseInt(USER_ID.replace("user", ""));
-                if (user_seq % 4 == 1)
-                {
-                    VERSION = 'v0.1.b';
-                    // hide #quick
-                    document.getElementById('quick').style.display = 'none'
-                }
-                else if (user_seq % 4 == 2)
-                {
-                    VERSION = 'v0.1.c';
-                    document.getElementById('quick').style.display = 'none'
-                }
-                else if (user_seq % 4 == 3)
-                {
-                    VERSION = 'v0.1.d';
-                }
                 // #userid 显示用户id
                 document.getElementById('userid').textContent = `用户ID: ${USER_ID}`;
                 document.getElementById('version').textContent = `版本: ${VERSION}`;
                 // 将用户名和密码存储到 localStorage
                 localStorage.setItem('username', username);
                 localStorage.setItem('password', password);
-
-                dialog1.close(); // 关闭对话框
+                loadMessages(function(){
+                    dialog1.close(); // 关闭对话框
+                })
             } else {
                 alert(data.message);
             }
@@ -534,8 +520,6 @@ function updateBotMessage(botMessage, content, isComplete = false, contexts = []
     // 更新消息内容
     botMessage.content.innerHTML = content
         .replace(/<ref>(\d+)<\/ref>/g, (match, p1) => {
-            if(VERSION == 'v0.1.c' || VERSION == "v0.1.d")
-                return ""
             const index = parseInt(p1, 10) - 1;
             var link = document.createElement('a');
             link.href = `javascript:showContext('${contexts[index]}', '${sources[index]}')`
@@ -596,42 +580,114 @@ updateBotMessage(createBotMessageContainer(), "你好，欢迎来到教育学部
 function newConversation() {
     // 创建新对话逻辑
     const conversationList = document.getElementById('conversation-list');
-    const newId = Date.now();
+    SESSION_ID = Math.random().toString(36).substring(2, 15);
     const newConversation = document.createElement('div');
     newConversation.className = 'conversation-item active';
-    newConversation.setAttribute('data-id', newId);
+    newConversation.setAttribute('data-id', SESSION_ID);
     newConversation.innerHTML = `新对话 <span class="conversation-time">刚刚</span>`;
-    
-    // 先将所有对话项取消active状态
-    document.querySelectorAll('.conversation-item').forEach(item => {
-        item.classList.remove('active');
-    });
     
     // 添加新对话并置顶
     conversationList.insertBefore(newConversation, conversationList.firstChild);
     
     // 清空当前聊天内容
-    document.querySelector('.chat-container .message').innerHTML = '';
+    document.querySelector('.chat-container').innerHTML = '';
     
     // 添加点击事件
     newConversation.addEventListener('click', function() {
-        selectConversation(newId);
+        selectConversation(newConversation.getAttribute('data-id'))
     });
-    
-    // 可以在这里添加AJAX请求保存新对话到服务器
+
+    selectConversation(SESSION_ID);
 }
 
-function selectConversation(conversationId) {
+globalMessages = {}
+
+function loadMessages(cb){
+    $.ajax({
+        url: '/getMessages',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ userid: USER_ID}),
+        success: function(response) {
+            var messages = response.messages;
+            globalMessages = messages
+            var sessionids = [];
+            for (let i = 0; i < messages.length; i++) {
+                if(sessionids.includes(messages[i].sessionid)){
+                    continue;
+                }
+                sessionids.push(messages[i].sessionid);
+                var conversation = document.createElement('div');
+                conversation.className = 'conversation-item';
+                conversation.setAttribute('data-id', messages[i].sessionid);
+                conversation.innerHTML = `
+                    ${messages[i].content.substring(0,9) + "..."}
+                    <span class="conversation-time">${messages[i].create_time.substring(5,10)}</span>
+                `;
+                // 在列表的最前面添加新的对话
+                document.getElementById('conversation-list').insertBefore(conversation, document.getElementById('conversation-list').firstChild);
+                conversation.addEventListener('click', function() {
+                    selectConversation(messages[i].sessionid);
+                });
+            }
+            // 添加一个“新对话”，并选中
+            var conversation = document.createElement('div');
+            conversation.className = 'conversation-item';
+            conversation.setAttribute('data-id', SESSION_ID);
+            conversation.innerHTML = `
+                新对话
+                <span class="conversation-time">刚刚</span>
+            `;
+            document.getElementById('conversation-list').insertBefore(conversation, document.getElementById('conversation-list').firstChild);
+            let sessionCopy = SESSION_ID
+            conversation.addEventListener('click', function() {
+                selectConversation(sessionCopy);
+            });
+            selectConversation(SESSION_ID);
+            cb()
+        },
+        error: function(error) {
+            console.error('Error fetching messages:', error);
+        }
+    })
+}
+
+function selectConversation(conversationId){
     // 选择对话逻辑
+    var convName = '新对话'
     document.querySelectorAll('.conversation-item').forEach(item => {
         item.classList.remove('active');
         if(item.getAttribute('data-id') == conversationId) {
             item.classList.add('active');
+            convName = item.innerHTML
         }
     });
-    
-    // 这里可以添加AJAX请求获取该对话的历史消息
+    console.log(convName)
+
+    // 清空当前聊天内容
+    document.querySelector('.chat-container').innerHTML = '';
+    var messages = globalMessages.filter(function(message) {
+        return message.sessionid == conversationId;
+    });
+    var haveMessage = false
+    messages.forEach(function(message) {
+        haveMessage = true
+        if(message.role == 'user'){
+            addMessage(message.content, 'user');
+        }else{
+            currentAgent = message.role
+            var botMessage = createBotMessageContainer();
+            updateBotMessage(botMessage, message.content);
+        }
+    });
+    if(!haveMessage){
+        currentAgent = 'general'
+        updateBotMessage(createBotMessageContainer(), "你好，欢迎来到教育学部教务智能群聊~")
+    }
+    SESSION_ID = conversationId
+    $("#title").html(convName.split("<")[0])
 }
+
 
 // 为现有对话项添加点击事件
 document.addEventListener('DOMContentLoaded', function() {

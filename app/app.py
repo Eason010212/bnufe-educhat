@@ -64,6 +64,41 @@ def handle_saveMessage():
     conn.close()
     return jsonify({"message": "Message saved successfully", "dialogid": dialogid}), 200
 
+@app.route('/getMessages', methods = ['POST'])
+def handle_getMessages():
+    """获取消息历史接口"""
+    data = request.json
+    if not data or 'userid' not in data:
+        return jsonify({"error": "Missing userid or sessionid parameter"}), 400
+    
+    try:
+        conn = sqlite3.connect('app/db.sqlite')
+        c = conn.cursor()
+        
+        # 获取指定会话的所有消息，按seq升序排列
+        c.execute('''
+            SELECT dialogid, sessionid, content, role, seq, create_time 
+            FROM dialog 
+            WHERE userid = ?
+        ''', (data['userid'],))
+        
+        messages = []
+        for row in c.fetchall():
+            messages.append({
+                "dialogid": row[0],
+                "sessionid": row[1],
+                "content": row[2],
+                "role": row[3],
+                "seq": row[4],
+                "create_time": row[5]
+            })
+            
+        conn.close()
+        return jsonify({"messages": messages}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/saveComment', methods=['POST'])
 def handle_saveComment():
     """保存消息接口"""

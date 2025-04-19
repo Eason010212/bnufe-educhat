@@ -194,6 +194,10 @@ body{
     border-bottom-right-radius: 3px;
 }
 
+.user-bubble div{
+    color: white !important;
+}
+
 .bot-bubble {
     background: #f1f3f5;
     border: 1px solid #dee2e6;
@@ -337,6 +341,10 @@ body{
 .conversation-time {
     font-size: 0.8em;
     color: #6c757d;
+}
+
+.conversation-item.active .conversation-time{
+    color: white;
 }
 .sidebar-header {
     margin-bottom: 20px;
