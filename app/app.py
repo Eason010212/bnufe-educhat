@@ -6,6 +6,7 @@ import sqlite3
 import os
 import dotenv
 import datetime
+import json
 
 app = Flask(__name__)
 api_key = dotenv.get_key('app/.env', 'API_KEY')
@@ -22,7 +23,7 @@ def handle_search():
     if not data or 'query' not in data:
         return jsonify({"error": "Missing query parameter"}), 400
     
-    results, sources = QA.vector_db.search(data['query'], k=6)
+    results, sources = QA.vector_db.search(data['query'], k=10)
     return jsonify({
         "contexts": results,
         "sources": sources
@@ -58,10 +59,80 @@ def handle_saveMessage():
         INSERT INTO dialog (userid, sessionid, content, role, seq, create_time)
         VALUES (?, ?, ?, ?, ?, ?)
     ''', (data['userid'], data['sessionid'], data['content'], data['role'], data['seq'], datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
+    c.execute('SELECT last_insert_rowid()')
+    dialogid = c.fetchone()[0]
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Message saved successfully", "dialogid": dialogid}), 200
+
+@app.route('/getMessages', methods = ['POST'])
+def handle_getMessages():
+    """获取消息历史接口"""
+    data = request.json
+    if not data or 'userid' not in data:
+        return jsonify({"error": "Missing userid or sessionid parameter"}), 400
+    
+    try:
+        conn = sqlite3.connect('app/db.sqlite')
+        c = conn.cursor()
+        
+        # 获取指定会话的所有消息，按seq升序排列
+        c.execute('''
+            SELECT dialogid, sessionid, content, role, seq, create_time 
+            FROM dialog 
+            WHERE userid = ?
+        ''', (data['userid'],))
+        
+        messages = []
+        for row in c.fetchall():
+            messages.append({
+                "dialogid": row[0],
+                "sessionid": row[1],
+                "content": row[2],
+                "role": row[3],
+                "seq": row[4],
+                "create_time": row[5]
+            })
+            
+        conn.close()
+        return jsonify({"messages": messages}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/saveComment', methods=['POST'])
+def handle_saveComment():
+    """保存消息接口"""
+    data = request.json
+    if not data or 'dialogid' not in data or 'level' not in data:
+        return jsonify({"error": "Missing parameter"}), 400
+    conn = sqlite3.connect('app/db.sqlite')
+    c = conn.cursor()
+    # 删除之前关于该对话的评论
+    c.execute('DELETE FROM comment WHERE dialogid = ?', (data['dialogid'],))
+    c.execute('''
+        INSERT INTO comment (dialogid, level, create_time)
+        VALUES (?, ?, ?)
+    ''', (data['dialogid'], data['level'], datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')))
     conn.commit()
     conn.close()
     return jsonify({"message": "Message saved successfully"}), 200
 
+@app.route('/queryCourse', methods=['POST'])
+def handle_queryCourse():
+    """查询课程接口"""
+    data = request.json
+    if not data or 'query' not in data:
+        return jsonify({"error": "Missing query parameter"}), 400
+    all_courses = json.load(open("app/knowledge/Json/course.json", "r", encoding="utf-8-sig"))
+    res = []
+    for course in all_courses:
+        if data['query'] in course['text'] or data['query'] in course['metadata']['Instructor'] or course['text'] in data['query'] or course['metadata']['Instructor'] in data['query']:
+            res.append(course)
+            if len(res)>=10:
+                break
+    return jsonify({"courses": res}), 200
+    
 if __name__ == '__main__':
     if not os.path.exists('app/db.sqlite'):
         # 连接到数据库（如果文件不存在会自动创建）

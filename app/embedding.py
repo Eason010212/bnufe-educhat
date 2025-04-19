@@ -78,6 +78,7 @@ class VectorDB:
 
     def build_index(self, chunks_with_meta: List[Dict]):
         """构建带元数据的索引"""
+        print("building index...")
         self.texts = [chunk["text"] for chunk in chunks_with_meta]
         self.sources = [chunk["source"] for chunk in chunks_with_meta]
         print(len(self.texts))
@@ -108,24 +109,35 @@ class QAApplication:
         # chunks = self._chunk_text_with_meta(documents)
         processed_process = json.load(open("app/knowledge/Json/processed_process.json", "r", encoding="utf8"))
         chunks = []
+        print("loading processes...")
         for item in processed_process:
             chunks.append({
                 "text": item["metadata"]["source"].replace(".docx", "")+item["text"],
                 "source": item["metadata"]["source"]
             })
         processed_qa = json.load(open("app/knowledge/Json/processed_qa.json", "r", encoding="utf8"))
+        print("loading qas...")
         for item in processed_qa:
             chunks.append({
                 "text": item["text"],
                 "source": item["metadata"]["source"]
             })
+        qq_faq = json.load(open("app/knowledge/Json/qq_faq.json", "r", encoding="utf8"))
+        print("loading faqs...")
+        for item in qq_faq:
+            chunks.append({
+                "text": item["text"],
+                "source": item["metadata"]["source"]
+            })
         processed_rules = json.load(open("app/knowledge/Json/processed_rules.json", "r", encoding="utf8"))
+        print("loading rules...")
         for item in processed_rules:
             chunks.append({
                 "text": item["metadata"]["source"].replace(".docx", "")+item["text"],
                 "source": item["metadata"]["source"]
             })
         spider_afterclean = json.load(open("app/knowledge/Json/spider_afterclean.json", "r", encoding="utf8"))
+        print("loading spider...")
         for item in spider_afterclean:
             chunks.append({
                 "text": item["text"],

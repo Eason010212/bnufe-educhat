@@ -44,3 +44,18 @@
             "spider_module_category":"这里是原json中category的内容"}
 }
 ```
+
+### update 2025.3.15
+获取到了教务处学硕沈老师、学博李老师、专硕姚老师，赵老师的QQ聊天记录，整理成json格式，在app/knowledge下
+代码更新至fe-document，名称为autocode4qqchat.ipynb
+思路是先整理对话记录，然后LLM判断有价值对话，形成【问题-回答对】
+```json
+{
+    "Question": "问题全文",
+    "Answer": "回答全文",
+    "time": "YYYY-MM-DD HH:MM:SS",
+    "doc_type": "FAQ"（所有此类均为FAQ）,
+    "module_category": "这里使用大语言模型自动编码，有九个选项：招生、课程、实践、科研、答辩、就业、国际交流、专业、其他",
+    "level": "这里使用大语言模型自动编码，有三个选项：本科、硕士、博士"
+}
+```
