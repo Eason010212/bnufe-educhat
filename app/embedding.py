@@ -143,13 +143,6 @@ class QAApplication:
                 "text": item["text"],
                 "source": item["metadata"]["title"] + " " + item["metadata"]["url"]
             })
-        courses = json.load(open("app/knowledge/Json/course.json", "r", encoding="utf-8-sig"))
-        print("loading courses...")
-        for item in courses:
-            chunks.append({
-                "text": item["text"] + json.dumps(item["metadata"]),
-                "source": "课程信息"
-            })
         # 对于text长度大于500的，进行分chunk
         new_chunks = []
         for chunk in chunks:

@@ -6,6 +6,7 @@ import sqlite3
 import os
 import dotenv
 import datetime
+import json
 
 app = Flask(__name__)
 api_key = dotenv.get_key('app/.env', 'API_KEY')
@@ -117,6 +118,21 @@ def handle_saveComment():
     conn.close()
     return jsonify({"message": "Message saved successfully"}), 200
 
+@app.route('/queryCourse', methods=['POST'])
+def handle_queryCourse():
+    """查询课程接口"""
+    data = request.json
+    if not data or 'query' not in data:
+        return jsonify({"error": "Missing query parameter"}), 400
+    all_courses = json.load(open("app/knowledge/Json/course.json", "r", encoding="utf-8-sig"))
+    res = []
+    for course in all_courses:
+        if data['query'] in course['text'] or data['query'] in course['metadata']['Instructor'] or course['text'] in data['query'] or course['metadata']['Instructor'] in data['query']:
+            res.append(course)
+            if len(res)>=10:
+                break
+    return jsonify({"courses": res}), 200
+    
 if __name__ == '__main__':
     if not os.path.exists('app/db.sqlite'):
         # 连接到数据库（如果文件不存在会自动创建）

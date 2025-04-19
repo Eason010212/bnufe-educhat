@@ -2,7 +2,7 @@
 var DEEPSEEK_API_KEY = ''; // 替换为真实API密钥
 const BACKEND_API = '';
 var USER_ID = '';
-var VERSION = 'v0.1.a';
+var VERSION = 'v0.2';
 // 随机生成一个session_id
 var SESSION_ID = Math.random().toString(36).substring(2, 15);
 var message_seq = 0;
@@ -136,28 +136,32 @@ const AGENTS = {
         model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个校园通用问答助手，用中文回答各类校园生活问题。问题：{question}。',
-        icon: 'static/img/general-agent.jpg'
+        icon: 'static/img/general-agent.jpg',
+        tools: []
     },
     course: {
         name: '课程问答助手',
         model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个课程信息专家，专门回答课程安排、教学大纲、考试信息等问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
-        icon: 'static/img/course-agent.jpg'
+        icon: 'static/img/course-agent.jpg',
+        tools: ['/queryCourse']
     },
     scholar: {
         name: '奖助信息助手',
         model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个奖助政策专家，回答奖学金、助学金、助学贷款相关问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
-        icon: 'static/img/scholar-agent.jpg'
+        icon: 'static/img/scholar-agent.jpg',
+        tools: []
     },
     degree: {
         name: '学位申请助手',
         model: 'Pro/deepseek-ai/DeepSeek-V3',
         temperature: 0.7,
         systemPrompt: '你是一个学位申请专家，处理毕业要求、学位申请流程等问题。问题：{question}。参考资料：{context}。\n在你的回答中，如果你需要引用参考资料，请在引用位置添加“<ref>序号</ref>”的引用。如果同时有多个引用，请添加多个单独的引用标记。',
-        icon: 'static/img/degree-agent.jpg'
+        icon: 'static/img/degree-agent.jpg',
+        tools: []
     }
 };
 
@@ -253,6 +257,37 @@ async function sendMessage() {
         toggleAgentIconActivation(`${currentAgent}`, true);
         // 第一步：获取检索结果
         if (currentAgent != 'general') {
+            var toolRes = ""
+            if(AGENTS[currentAgent].tools.length > 0){
+                const toolResponse = await fetch(`${BACKEND_API}${AGENTS[currentAgent].tools[0]}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ query: message})
+                });
+                if (!toolResponse.ok) throw new Error('工具调用失败');
+                const toolResult = await toolResponse.json();
+                if(toolResult['courses'].length>0)
+                {
+                    var columns = ['课程名', '课程分类', '课程代码', '教师', '学分', '班级号', '周次', '时间', '地点']
+                    var tableData = []
+                    for (var i = 0; i < toolResult['courses'].length; i++) {
+                        var course = toolResult['courses'][i]
+                        var row = []
+                        row.push(course['text'])
+                        row.push(course['metadata']['Course'])
+                        row.push(course['metadata']['Course Code'])
+                        row.push(course['metadata']['Instructor'])
+                        row.push(course['metadata']['Credits'])
+                        row.push(course['metadata']['Class number'])
+                        row.push(course['metadata']['Weeks'])
+                        row.push(course['metadata']['Class Time'])
+                        row.push(course['metadata']['Venue'])
+                        tableData.push(row)
+                    }
+                    toolRes = "查询到相关课程：" + JSON.stringify(tableData) + "。"
+                    updateBotMessage(createBotMessageContainer(), createTextTable(columns, tableData))
+                }
+            }
             const searchResponse = await fetch(`${BACKEND_API}/api/search`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -263,7 +298,7 @@ async function sendMessage() {
             // 显示检索上下文
             displayRetrievedContexts(contexts, sources);
             botMessage = createBotMessageContainer();
-            await streamGenerateAnswer(message, contexts, sources, botMessage);
+            await streamGenerateAnswer(message, contexts, sources, botMessage, toolRes);
         }
 
         // 第二步：生成最终回答
@@ -356,6 +391,49 @@ async function sendMessage() {
         input.focus();
     }
 }
+
+function createTextTable(columns, tableData) {
+    // 创建表格元素
+    const table = document.createElement('table');
+    // 添加Bootstrap表格样式
+    table.className = 'table table-striped table-bordered';
+    
+    // 创建表头
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    
+    // 添加列标题
+    columns.forEach(column => {
+        const th = document.createElement('th');
+        th.textContent = column;
+        headerRow.appendChild(th);
+    });
+    
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+    
+    // 创建表格主体
+    const tbody = document.createElement('tbody');
+    
+    // 添加数据行
+    tableData.forEach(rowData => {
+        const row = document.createElement('tr');
+        
+        // 添加每个单元格
+        rowData.forEach(cellData => {
+            const td = document.createElement('td');
+            td.textContent = cellData || '';
+            row.appendChild(td);
+        });
+        
+        tbody.appendChild(row);
+    });
+    
+    table.appendChild(tbody);
+    
+    return "查询到相关课程：\n" + table.outerHTML;
+}
+
 function quickQuestion(question) {
     const input = document.getElementById('messageInput');
     input.value = question; // 将问题填入输入框
@@ -413,11 +491,12 @@ function truncateText(text, maxLength) {
 }
 
 // 流式生成答案
-async function streamGenerateAnswer(question, contexts, sources, botMessage) {       
+async function streamGenerateAnswer(question, contexts, sources, botMessage, toolRes = "") {       
     var contextStr = "";
     for (var i = 0; i < contexts.length; i++) {
         contextStr += (i + 1) + "：" + contexts[i] + "（来源：" + sources[i] + "）\n";
     }
+    contextStr = contextStr + toolRes
     const response = await fetch(API_ENDPOINT, {
         method: 'POST',
         headers: {
