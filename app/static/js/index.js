@@ -346,7 +346,7 @@ async function sendMessage() {
                 const toolResult = await toolResponse.json();
                 if(toolResult['courses'].length>0)
                 {
-                    var columns = ['课程名', '课程分类', '课程代码', '教师', '学分', '班级号', '周次', '时间', '地点']
+                    var columns = ['课程名', '课程分类', '课程代码', '教师', '学分', '班级号', '周次', '时间', '地点', '课程大纲']
                     var tableData = []
                     for (var i = 0; i < toolResult['courses'].length; i++) {
                         var course = toolResult['courses'][i]
@@ -360,6 +360,7 @@ async function sendMessage() {
                         row.push(course['metadata']['Weeks'])
                         row.push(course['metadata']['Class Time'])
                         row.push(course['metadata']['Venue'])
+                        row.push("<a href='" + course['metadata']['URL'] + "' target='_blank' class='btn btn-primary'>点击查看</a>")
                         tableData.push(row)
                     }
                     toolRes = "查询到相关课程：" + JSON.stringify(tableData) + "。"
@@ -475,6 +476,8 @@ function createTextTable(columns, tableData) {
     const table = document.createElement('table');
     // 添加Bootstrap表格样式
     table.className = 'table table-striped table-bordered';
+    // 表格内部所有文本垂直居中
+    table.style.verticalAlign = 'middle';
     
     // 创建表头
     const thead = document.createElement('thead');
@@ -500,7 +503,7 @@ function createTextTable(columns, tableData) {
         // 添加每个单元格
         rowData.forEach(cellData => {
             const td = document.createElement('td');
-            td.textContent = cellData || '';
+            td.innerHTML = cellData || '';
             row.appendChild(td);
         });
         
