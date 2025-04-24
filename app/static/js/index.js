@@ -9,6 +9,33 @@ var message_seq = 0;
 
 const RAG_ICON = '<svg data-v-933efebc="" xmlns="http://www.w3.org/2000/svg" class="icon rag-icon" viewBox="0 0 1024 1024"><path fill="currentColor" d="M183.255 363.315c41.78-30.064 90.767-39.731 123.945-39.731h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-21.381 0-54.313 6.717-80.855 25.805-24.658 17.776-46.121 47.636-46.121 101.171s21.463 83.395 46.121 101.171c26.542 19.088 59.474 25.805 80.855 25.805h81.92a36.864 36.864 0 1 1 0 73.728H307.2c-33.178 0-82.207-9.667-123.945-39.731-43.581-31.417-76.759-83.436-76.759-160.973s33.178-129.597 76.759-160.973m414.761-2.867a36.864 36.864 0 0 1 36.864-36.864h81.92c33.178 0 82.166 9.667 123.945 39.731 43.622 31.376 76.759 83.436 76.759 160.973s-33.178 129.556-76.759 160.973c-41.78 30.064-90.726 39.731-123.945 39.731h-81.92a36.864 36.864 0 0 1 0-73.728h81.92c21.422 0 54.313-6.717 80.855-25.805 24.658-17.776 46.121-47.636 46.121-101.171s-21.463-83.436-46.121-101.171c-26.542-19.088-59.433-25.805-80.855-25.805h-81.92a36.864 36.864 0 0 1-36.864-36.864m-286.72 163.84a36.864 36.864 0 0 1 36.864-36.864h327.68a36.864 36.864 0 1 1 0 73.728H348.16a36.864 36.864 0 0 1-36.864-36.864"></path></svg>'
 
+const OFFLINE_ROUTE = {
+    'course': {
+        '李娟': ['主管学术型博士生教务管理、学术型硕士生招生', '英东楼242', '010-58802069', 'lijuan63@bnu.edu.cn'],
+        '刘伟': ['教育学部教学办公室主任', '英东楼253', '010-58804091', 'liuwei@bnu.edu.cn'],
+        '沈一心': ['学术型硕士课程/学籍/学位授予管理', '英东楼244', '010-58805122', 'yixinshen@bnu.edu.cn'],
+        '吴雨桐': ['本科课程管理等', '英东楼251', '010-58804098', 'yutongwoo@bnu.edu.cn'],
+        '姚艳清': ['教育硕士招生、学籍、学位授予管理', '英东楼244', '010-58804092', 'yaoyanqing@bnu.edu.cn'],
+        '喻红': ['教育专业硕士教务、实习实践管理等', '英东楼244', '010-58805122', 'yuhong@bnu.edu.cn'],
+        '赵娜': ['教育学部教学办公室副主任、教育博士教务管理、学部人才培养项目管理、教学项目评审等', '英东楼253', '010-58804091', 'zhaona244@bnu.edu.cn']
+    },
+    'scholar': {
+        '刘楠楠': ['本科招生、实践教学管理', '英东楼251', '010-58804098', ''],
+        '刘伟': ['教育学部教学办公室主任', '英东楼253', '010-58804091', 'liuwei@bnu.edu.cn'],
+        '肖潇': ['国际项目教务管理，公派留学等', '英东楼242', '010-58805122', 'xiaox@bnu.edu.cn'],
+        '喻红': ['教育专业硕士教务、实习实践管理等', '英东楼244', '010-58805122', 'yuhong@bnu.edu.cn'],
+        '赵娜': ['教育学部教学办公室副主任、教育博士教务管理、学部人才培养项目管理、教学项目评审等', '英东楼253', '010-58804091', 'zhaona244@bnu.edu.cn']
+    },
+    'degree': {
+        '李娟': ['主管学术型博士生教务管理、学术型硕士生招生', '英东楼242', '010-58802069', 'lijuan63@bnu.edu.cn'],
+        '刘伟': ['教育学部教学办公室主任', '英东楼253', '010-58804091', 'liuwei@bnu.edu.cn'],
+        '沈一心': ['学术型硕士课程/学籍/学位授予管理', '英东楼244', '010-58805122', 'yixinshen@bnu.edu.cn'],
+        '吴雨桐': ['本科课程管理等', '英东楼251', '010-58804098', 'yutongwoo@bnu.edu.cn'],
+        '姚艳清': ['教育硕士招生、学籍、学位授予管理', '英东楼244', '010-58804092', 'yaoyanqing@bnu.edu.cn'],
+        '赵娜': ['教育学部教学办公室副主任、教育博士教务管理、学部人才培养项目管理、教学项目评审等', '英东楼253', '010-58804091', 'zhaona244@bnu.edu.cn']
+    }
+}
+
 // 弹出一个临时的登录框,artDialog
 function login() {
     // 检查 localStorage 中是否有保存的用户名和密码
@@ -218,8 +245,8 @@ async function sendMessage() {
         });
         message_seq += 1;
         input.innerHTML = "";
-        var botMessage = createBotMessageContainer()
-        var prompt = `请判断以下问题的类型，只回答“课程”或“奖助”或“学位”或“通用”。
+        var botMessage = createBotMessageContainer("正在为您匹配智能体，请稍等")
+        var prompt = `请判断以下问题的类型，直接回答“课程”或“奖助”或“学位”或“通用”。
         问题：${message}
         问题类型：`;
         const typeResponse = await fetch(API_ENDPOINT, {
@@ -239,19 +266,70 @@ async function sendMessage() {
         });
         switch ((await typeResponse.json()).choices[0].message.content) {
             case '课程':
-                currentAgent = 'course';
-                updateBotMessage(botMessage, "根据您的问题，即将接入课程问答助手为您回答。");
+                currentAgent = 'course';    
                 break;
             case '奖助':
                 currentAgent = 'scholar';
-                updateBotMessage(botMessage, "根据您的问题，即将接入奖助信息助手为您回答。");
                 break;
             case '学位':
                 currentAgent = 'degree';
-                updateBotMessage(botMessage, "根据您的问题，即将接入学位申请助手为您回答。");
                 break;
             default:
                 currentAgent = 'general';
+        }
+        if (currentAgent != 'general') {
+            var teachers = OFFLINE_ROUTE[currentAgent]
+            var teacherPrompt = ''
+            for (var teacher in teachers) {
+                teacherPrompt += `姓名：${teacher}；工作：${teachers[teacher][0]}` + '\n'
+            }
+            var prompt2 = `判断哪个老师最适合回答问题，直接回答老师姓名。
+            问题：${message}
+            老师信息：${teacherPrompt}
+            老师姓名：`;
+            const teacherResponse = await fetch(API_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: AGENTS.general.model,
+                    messages: [
+                        { role: "user", content: prompt2 }
+                    ],
+                    temperature: AGENTS.general.temperature,
+                    stream: false
+                })
+            });
+            var teacherName = (await teacherResponse.json()).choices[0].message.content
+            if (teacherName in teachers) {
+                var teacherInfo = teachers[teacherName]
+                var teacherPrompt2 = `
+                教师姓名：${teacherName}
+                教师职务：${teacherInfo[0]}
+                办公地点：${teacherInfo[1]}
+                办公电话：${teacherInfo[2]}
+                办公邮箱：${teacherInfo[3]}`
+                if(currentAgent == 'course'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入课程问答助手为您回答。同时，为您提供相关教师信息：\n"+ teacherPrompt2);
+                }else if(currentAgent == 'degree'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入学位申请助手为您回答。同时，为您提供相关教师信息：\n"+ teacherPrompt2);
+                }else if(currentAgent == 'scholar'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入奖助信息助手为您回答。同时，为您提供相关教师信息：\n"+ teacherPrompt2);
+                }
+            }
+            else{
+                if(currentAgent == 'course'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入课程问答助手为您回答。");
+                }
+                else if(currentAgent == 'degree'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入学位申请助手为您回答。");
+                }
+                else if(currentAgent == 'scholar'){
+                    updateBotMessage(botMessage, "根据您的问题，即将接入奖助信息助手为您回答。");
+                }
+            }
         }
         toggleAgentIconActivation('general', false);
         toggleAgentIconActivation(`${currentAgent}`, true);
@@ -297,7 +375,7 @@ async function sendMessage() {
             const { contexts, sources } = await searchResponse.json();
             // 显示检索上下文
             displayRetrievedContexts(contexts, sources);
-            botMessage = createBotMessageContainer();
+            botMessage = createBotMessageContainer('正在为您检索相关信息，请稍等');
             await streamGenerateAnswer(message, contexts, sources, botMessage, toolRes);
         }
 
@@ -559,7 +637,7 @@ function truncateText(text, maxLength) {
 }
 
 // 创建机器人消息容器
-function createBotMessageContainer() {
+function createBotMessageContainer(waitPrompt = "") {
     const container = document.getElementById('chatContainer');
     
     const messageDiv = document.createElement('div');
@@ -573,7 +651,7 @@ function createBotMessageContainer() {
     const content = document.createElement('div');
     const typing = document.createElement('div');
     typing.className = 'typing-indicator';
-    typing.innerHTML = `
+    typing.innerHTML = waitPrompt + `
         <div class="dot-flashing"></div>
         <div class="dot-flashing"></div>
         <div class="dot-flashing"></div>
