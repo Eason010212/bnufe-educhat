@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>教务AI问答助手</title>
+  <link rel="icon" href="public/logo.svg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 登录/注册模态框 -->
+    <div class="modal" id="auth-modal">
+      <div class="modal-content">
+        <div class="modal-tabs">
+          <div class="tab active" data-tab="login">登录</div>
+          <div class="tab" data-tab="register">注册</div>
+        </div>
+        
+        <div class="tab-content active" id="login-tab">
+          <h3><i class="fas fa-sign-in-alt"></i> 用户登录</h3>
+          <div class="form-group">
+            <label for="login-username"><i class="fas fa-user"></i> 学号/工号</label>
+            <input type="text" id="login-username" placeholder="请输入学号或工号">
+          </div>
+          <div class="form-group">
+            <label for="login-password"><i class="fas fa-lock"></i> 密码</label>
+            <input type="password" id="login-password" placeholder="请输入密码">
+          </div>
+          <div class="form-footer">
+            <button class="btn btn-primary" id="login-btn">登录</button>
+            <div class="auth-message" id="login-message"></div>
+          </div>
+        </div>
+        
+        <div class="tab-content" id="register-tab">
+          <h3><i class="fas fa-user-plus"></i> 新用户注册</h3>
+          <div class="form-group">
+            <label for="register-username"><i class="fas fa-user"></i> 学号/工号</label>
+            <input type="text" id="register-username" placeholder="请输入学号或工号">
+          </div>
+          <div class="form-group">
+            <label for="register-password"><i class="fas fa-lock"></i> 密码</label>
+            <input type="password" id="register-password" placeholder="请输入密码(至少6位)">
+          </div>
+          <div class="form-group">
+            <label for="register-confirm"><i class="fas fa-lock"></i> 确认密码</label>
+            <input type="password" id="register-confirm" placeholder="请再次输入密码">
+          </div>
+          <div class="form-footer">
+            <button class="btn btn-primary" id="register-btn">注册</button>
+            <div class="auth-message" id="register-message"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主界面 -->
+    <div class="main-container" id="main-container">
+      <!-- 侧边栏 -->
+      <aside class="sidebar">
+        <div class="user-panel">
+          <div class="user-info" id="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span>未登录</span>
+          </div>
+          <button class="btn btn-sm" id="logout-btn"><i class="fas fa-sign-out-alt"></i> 退出</button>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3><i class="fas fa-robot"></i> 智能体列表</h3>
+          <div class="agent-list" id="agent-list">
+            <!-- 动态生成智能体列表 -->
+          </div>
+        </div>
+        
+        <div class="sidebar-section">
+          <h3><i class="fas fa-history"></i> 会话记录</h3>
+          <div class="search-box">
+            <input type="text" id="search-chats" placeholder="搜索历史会话...">
+            <i class="fas fa-search"></i>
+          </div>
+          <div class="chat-history" id="chat-history">
+            <!-- 动态生成会话记录 -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <main class="content-area">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="chat-title-container">
+              <h2 id="current-chat-title">新会话</h2>
+              <button class="btn btn-sm" id="new-chat-btn"><i class="fas fa-plus"></i> 新会话</button>
+            </div>
+            <div class="active-agents" id="active-agents">
+              <!-- 显示已激活的智能体 -->
+            </div>
+          </div>
+          
+          <div class="chat-messages" id="chat-messages">
+            <!-- 聊天消息容器 -->
+            <div class="welcome-message">
+              <h3>欢迎使用教务AI问答助手</h3>
+              <p>请先登录系统，然后选择智能体开始对话</p>
+            </div>
+          </div>
+          
+          <div class="chat-input">
+            <div class="input-area">
+              <textarea id="message-input" placeholder="请输入您的问题，Shift+Enter换行，Enter发送" rows="3"></textarea>
+              <button class="btn btn-primary" id="send-message"><i class="fas fa-paper-plane"></i> 发送</button>
+            </div>
+            <div class="input-tools">
+              <button class="btn btn-sm" id="clear-chat"><i class="fas fa-trash"></i> 清空</button>
+              <button class="btn btn-sm" id="save-chat"><i class="fas fa-save"></i> 保存</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.2.12/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
