@@ -42,6 +42,12 @@ async function authenticate(req, res, next) {
   }
 }
 
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/index.html');
+});
+
+app.use(express.static('public'));
+
 // 用户注册
 app.post('/api/register', async (req, res) => {
   const { username, password } = req.body;

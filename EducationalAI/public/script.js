@@ -1,5 +1,5 @@
 // 配置常量
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = 'api';
 const AGENTS = [
   { id: 'general', name: '通用信息', icon: 'fa-comments', description: '回答学校基本信息和常见问题' },
   { id: 'admission', name: '招生咨询', icon: 'fa-graduation-cap', description: '提供招生政策和录取信息' },
