@@ -7,6 +7,7 @@ import os
 import dotenv
 import datetime
 import json
+import requests
 
 app = Flask(__name__)
 api_key = dotenv.get_key('app/.env', 'API_KEY')
@@ -132,6 +133,40 @@ def handle_queryCourse():
             if len(res)>=10:
                 break
     return jsonify({"courses": res}), 200
+
+@app.route('/nextUI/', defaults={'path': ''}, methods=['GET', 'POST'])
+@app.route('/nextUI/<path:path>', methods=['GET', 'POST'])
+def handle_nextUI(path):
+    try:
+        # 获取剩余路径（去掉 /nextUI 部分）
+        remaining_path = '/' + path if path else ''
+        # 拼接目标地址
+        target_url = "http://localhost:3000" + remaining_path
+        app.logger.debug(f"Forwarding request to: {target_url}")
+
+        # 获取请求头部中的 Authorization
+        headers = {}
+        if 'Authorization' in request.headers:
+            headers['Authorization'] = request.headers['Authorization']
+
+        # 根据请求方法选择合适的请求方式
+        if request.method == 'GET':
+            # 处理 GET 请求
+            response = requests.get(target_url, params=request.args, headers=headers)
+        elif request.method == 'POST':
+            # 处理 POST 请求
+            if request.is_json:
+                # 如果请求是 JSON 格式
+                response = requests.post(target_url, json=request.json, headers=headers)
+            else:
+                # 如果请求是表单数据
+                response = requests.post(target_url, data=request.form, headers=headers)
+
+        # 返回目标地址的响应内容
+        return Response(response.content, response.status_code, response.headers.items())
+    except requests.exceptions.RequestException as e:
+        app.logger.error(f"Error forwarding request: {e}")
+        return f"Error forwarding request: {e}", 500
     
 if __name__ == '__main__':
     if not os.path.exists('app/db.sqlite'):
